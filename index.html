@@ -121,9 +121,14 @@ h1 span{color:var(--blue-hi)}
 .range b{color:var(--txt); font-weight:700}
 .range .today{color:var(--blue-hi); font-weight:700}
 .range .dot{color:var(--faint)}
-.autonote{margin-top:7px; display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--faint); letter-spacing:0}
-/* '몇 분 전 갱신' — 협곡·롤체 어느 모드에서든 헤더에 남는다 (autonote 는 롤체에서 숨긴다) */
-.ago{margin-top:9px; display:inline-flex; align-items:center; gap:8px; padding:6px 12px 6px 10px;
+/* 갱신 줄 — '몇 분 전 갱신' 배지와 '5분마다 자동갱신됩니다' 안내가 한 줄에 나란히 선다.
+   좁은 화면에서는 안내가 배지 아래로 자연스럽게 내려가고, 가로로 넘치지 않는다. */
+.agoline{margin-top:9px; display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; min-width:0}
+.autonote{display:inline-flex; align-items:center; min-width:0;
+  font-size:12.5px; font-weight:600; color:var(--dim); letter-spacing:-.005em; line-height:1.3;
+  word-break:keep-all}
+/* '몇 분 전 갱신' — 협곡·롤체 어느 모드에서든 헤더에 남는다 */
+.ago{display:inline-flex; align-items:center; gap:8px; padding:6px 12px 6px 10px; flex:0 0 auto;
   border-radius:999px; background:rgba(127,197,154,.12); border:1px solid rgba(127,197,154,.30);
   font-size:13.5px; font-weight:600; color:#DCEAE0; letter-spacing:-.005em; line-height:1.2}
 .ago #agoText{font-weight:800; color:#F2FBF5; font-variant-numeric:tabular-nums}
@@ -132,8 +137,6 @@ h1 span{color:var(--blue-hi)}
 .ago.stale{background:rgba(229,180,90,.12); border-color:rgba(229,180,90,.32); color:#F6E7C8}
 .ago.stale .adot{background:#E5B45A; box-shadow:0 0 0 3px rgba(229,180,90,.18); animation:none}
 .ago.stale #agoText{color:#FFF2D6}
-.autonote .adot{width:6px; height:6px; flex:0 0 auto; border-radius:50%; background:#7FC59A;
-  box-shadow:0 0 0 3px rgba(127,197,154,.14); animation:blip 2.6s ease-in-out infinite}
 @keyframes blip{0%,100%{opacity:1} 50%{opacity:.45}}
 
 /* ---------------- 모드 전환: 협곡(LoL) · 롤체(TFT) ---------------- */
@@ -160,12 +163,11 @@ h1 span{color:var(--blue-hi)}
 .mode:focus-visible{outline:2px solid var(--blue-hi); outline-offset:2px}
 @media (min-width:760px){ .modebar{max-width:520px; margin-left:auto; margin-right:auto} }
 
-/* 롤체 모드 — 협곡 전용 6탭 바·오늘 승률·기간·자동갱신 안내는 감춘다.
-   헤더·로고·개발자 크레딧·전적갱신 버튼(또는 F5 안내)은 두 모드 공통으로 그대로 둔다. */
+/* 롤체 모드 — 협곡 전용 6탭 바·오늘 승률·기간은 감춘다.
+   헤더·로고·개발자 크레딧·전적갱신 버튼(또는 F5 안내)·갱신 줄(배지 + 자동갱신 안내)은 두 모드 공통으로 그대로 둔다. */
 body[data-mode="tft"] .tabbar,
 body[data-mode="tft"] .winrate,
-body[data-mode="tft"] .range,
-body[data-mode="tft"] .autonote{display:none}
+body[data-mode="tft"] .range{display:none}
 
 /* ---------------- 롤체(TFT) 화면 ---------------- */
 .tft-hero{margin-top:18px; padding:15px 16px 16px; border-radius:14px; min-width:0;
@@ -1782,14 +1784,16 @@ footer .credit b{color:#FFE9BE; font-weight:900}
       <span class="wt-tx">PC: <kbd>F5</kbd> 새로고침 · 폰: 아래로 당기기</span>
     </div>
     <div class="range" id="rangeText">전적을 불러오는 중…</div>
-    <div class="ago" id="agoNote" hidden><span class="adot"></span><span id="agoText">—</span></div>
+    <div class="agoline" id="agoLine">
+      <div class="ago" id="agoNote" hidden><span class="adot"></span><span id="agoText">—</span></div>
+      <span class="autonote">5분마다 자동갱신됩니다</span>
+    </div>
     <div class="winrate" id="winrate" aria-label="오늘 승률">
       <div class="wr-num"><b id="wrPct">—</b><span>오늘 승률</span></div>
       <div class="wr-bar"><i class="w" id="wrWin" style="width:0%"></i><i class="l" id="wrLose" style="width:0%"></i></div>
       <div class="wr-leg" id="wrLeg">—</div>
       <span class="wr-streak" id="wrStreak" hidden></span>
     </div>
-    <div class="autonote"><span class="adot"></span>5분마다 새 전적을 확인해 자동으로 갱신됩니다</div>
   </header>
 
   <nav class="modebar" role="tablist" aria-label="게임 모드">

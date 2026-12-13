@@ -89,7 +89,13 @@ def main():
     have_members = False
     if ok:
         try:
-            have_members = bool(json.loads(body.decode("utf-8")).get("members"))
+            payload = json.loads(body.decode("utf-8"))
+            have_members = bool(payload.get("members"))
+            if have_members:
+                # 화면이 '몇 분 전 갱신'을 그리려면 지금 시각이 필요하다 — 서버 타임존·브라우저 타임존과
+                # 무관하게 맞도록 epoch 초를 함께 실어 보낸다 (app.py 의 fetched_at 은 사람이 읽는 문자열).
+                payload["fetched_ts"] = int(time.time())
+                body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         except Exception:  # noqa: BLE001
             have_members = False
     if have_members:

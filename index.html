@@ -128,10 +128,12 @@ h1 span{color:var(--blue-hi)}
   font-size:12.5px; font-weight:600; color:var(--dim); letter-spacing:-.005em; line-height:1.3;
   word-break:keep-all}
 /* '몇 분 전 갱신' — 협곡·롤체 어느 모드에서든 헤더에 남는다 */
-.ago{display:inline-flex; align-items:center; gap:8px; padding:6px 12px 6px 10px; flex:0 0 auto;
+.ago{display:inline-flex; align-items:center; gap:7px; padding:6px 12px 6px 10px; flex:0 1 auto;
+  max-width:100%; min-width:0;
   border-radius:999px; background:rgba(127,197,154,.12); border:1px solid rgba(127,197,154,.30);
-  font-size:13.5px; font-weight:600; color:#DCEAE0; letter-spacing:-.005em; line-height:1.2}
-.ago #agoText{font-weight:800; color:#F2FBF5; font-variant-numeric:tabular-nums}
+  font-size:12.5px; font-weight:600; color:#DCEAE0; letter-spacing:-.005em; line-height:1.3}
+.ago #agoText{font-weight:600; color:#F2FBF5}
+.ago #agoText b{font-weight:800; color:#FFFFFF; font-variant-numeric:tabular-nums}
 .ago .adot{width:8px; height:8px; flex:0 0 auto; border-radius:50%; background:#7FC59A;
   box-shadow:0 0 0 3px rgba(127,197,154,.18); animation:blip 2.6s ease-in-out infinite}
 .ago.stale{background:rgba(229,180,90,.12); border-color:rgba(229,180,90,.32); color:#F6E7C8}
@@ -313,21 +315,22 @@ body[data-mode="tft"] .range{display:none}
 
 /* ---------------- 📊 오늘의 성적 — 오늘 함께한 멤버만, 평균 등수 순 ---------------- */
 .ttdays{display:flex; flex-direction:column; gap:8px; min-width:0}
+.ttd-count{font-weight:800; color:var(--dim); letter-spacing:-.01em}
 .ttday{display:grid; grid-template-columns:20px 34px minmax(0,1fr) auto; align-items:center;
   column-gap:9px; min-width:0; padding:10px 12px; border-radius:13px;
   background:var(--panel); border:1px solid var(--line)}
-.ttday.lead{border-color:rgba(229,180,90,.40);
-  background:linear-gradient(120deg,rgba(229,180,90,.13),rgba(229,180,90,0) 58%),var(--panel)}
+.ttday.ttd-1st{border-color:rgba(196,181,253,.42);
+  background:linear-gradient(120deg,rgba(196,181,253,.12),rgba(125,211,252,.05) 46%,rgba(196,181,253,0) 72%),var(--panel)}
 .ttd-rk{display:grid; place-items:center; width:20px; height:20px; border-radius:6px;
   font-size:11px; font-weight:800; letter-spacing:-.02em; color:var(--faint);
   background:rgba(255,255,255,.05); border:1px solid var(--line)}
-.ttday.lead .ttd-rk{color:#241A05; border-color:transparent;
+.ttday.ttd-1st .ttd-rk{color:#241A05; border-color:transparent;
   background:linear-gradient(180deg,#F7DFA6,#CDA143)}
 .ttday .tft-face{width:34px; height:34px; border-radius:50%; overflow:hidden; flex:0 0 auto;
   background:#2A2A33; box-shadow:0 0 0 1px rgba(255,255,255,.14)}
 .ttday .tft-face img{width:100%; height:100%; object-fit:cover; display:block}
 .ttday .tft-face .tft-em{width:34px; height:34px; object-fit:contain; display:block}
-.ttday.lead .tft-face{box-shadow:0 0 0 2px rgba(229,180,90,.5)}
+.ttday.ttd-1st .tft-face{box-shadow:0 0 0 2px rgba(196,181,253,.55)}
 .ttd-id{min-width:0}
 .ttd-name{display:block; font-size:13.5px; font-weight:800; letter-spacing:-.03em; line-height:1.2;
   text-decoration:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
@@ -337,7 +340,7 @@ body[data-mode="tft"] .range{display:none}
 .ttd-avg{display:flex; align-items:baseline; gap:3px; justify-self:end; white-space:nowrap}
 .ttd-avg b{font-size:21px; font-weight:800; letter-spacing:-.045em; line-height:1;
   font-variant-numeric:tabular-nums}
-.ttday.lead .ttd-avg b{color:var(--gold-hi)}
+.ttday.ttd-1st .ttd-avg b{color:var(--gold-hi)}
 .ttd-avg span{font-size:10.5px; font-weight:700; color:var(--faint)}
 .ttd-sub{grid-column:2 / -1; display:flex; align-items:center; gap:0 9px; flex-wrap:wrap;
   margin-top:7px; font-size:11px; color:var(--faint); font-variant-numeric:tabular-nums}
@@ -2163,6 +2166,36 @@ h2{font-size:15px; letter-spacing:-.025em}
   .mg-cm .cm-tag{margin-top:1px}
 }
 
+/* =====================================================================
+   롤체 1등 = 프리즘(무지개) — 증강 아이콘 같은 홀로그램 그라데이션.
+   밝은 그라데이션 위에는 진한 글자(#0B0F17 · 900)로 숫자를 또렷하게 읽히게 한다.
+   ===================================================================== */
+:root{
+  --prism:linear-gradient(135deg,#ff8ad4 0%,#ffd27d 25%,#8ef5b5 50%,#7dd3fc 75%,#c4b5fd 100%);
+}
+/* 1등 등수 칩 — 오늘의 성적 · 오늘의 롤체의 신 · 성향 */
+.ttd-chip.p1, .tduo-dot.p1, .tft-place.p1, .mp.p1{
+  background:var(--prism); color:#0B0F17; font-weight:900;
+  border-color:rgba(255,255,255,.55); text-shadow:0 1px 0 rgba(255,255,255,.5);
+  box-shadow:0 0 0 1px rgba(255,255,255,.28) inset, 0 2px 10px -4px rgba(196,181,253,.95)}
+/* 오늘의 성적 1위 행 — 순위 배지도 프리즘 */
+.ttday.ttd-1st .ttd-rk{
+  background:var(--prism); color:#0B0F17; font-weight:900;
+  border-color:rgba(255,255,255,.5); text-shadow:0 1px 0 rgba(255,255,255,.45);
+  box-shadow:0 2px 10px -4px rgba(196,181,253,.9)}
+/* 1등 덱 박제관 — 1등 배지 + 왼쪽 테두리 포인트 */
+.wdc{background:linear-gradient(160deg,rgba(196,181,253,.13),rgba(125,211,252,.06) 42%,rgba(196,181,253,0) 70%),var(--panel);
+  border-color:rgba(196,181,253,.34)}
+.wdc::after{background:var(--prism)}
+.wdc-1{background:var(--prism); color:#0B0F17; font-weight:900; letter-spacing:-.01em;
+  border:1px solid rgba(255,255,255,.5); text-shadow:0 1px 0 rgba(255,255,255,.45);
+  box-shadow:0 2px 10px -4px rgba(196,181,253,.9)}
+/* 최근 롤체 매치 — 1위 판은 왼쪽에 프리즘 포인트 */
+.mtc{position:relative}
+.mtc.first{border-color:rgba(196,181,253,.42)}
+.mtc.first::before{content:""; position:absolute; inset:0 auto 0 0; width:3px; z-index:1;
+  background:var(--prism)}
+
 </style>
 </head>
 <body>
@@ -2701,9 +2734,8 @@ h2{font-size:15px; letter-spacing:-.025em}
         <section class="sec">
           <div class="sec-head">
             <h2 id="h-tfttoday">📊 오늘의 성적<span class="today-badge tft" id="tftTodayBoardBadge" title="오늘(KST) 00:00~23:59 기준">TODAY · 기준</span></h2>
-            <span class="sec-note" id="tftTodayNote">—</span>
           </div>
-          <p class="sec-sub">오늘(KST) 2명 이상이 함께한 판에 들어온 멤버만 · 평균 등수 낮은 순 · 등수 칩은 최근 판부터(1등 금색 · 2~4등 파랑 · 5~8등 빨강)</p>
+          <p class="sec-sub"><b class="ttd-count" id="tftTodayNote">—</b> · 오늘(KST) 2명 이상이 함께한 판에 들어온 멤버만, 평균 등수 낮은 순 · 등수 칩은 최근 판부터(1등 프리즘 · 2~4등 파랑 · 5~8등 빨강)</p>
           <div class="ttdays" id="tftToday"><div class="skel h90"></div></div>
         </section>
 
@@ -3390,8 +3422,15 @@ h2{font-size:15px; letter-spacing:-.025em}
     return Object.keys(who).length;
   }
   function tftTodayInfo(t){
-    var rows = (t && t.t) || [];
-    if (rows.length) return {rows: rows, games: (t.c && t.c.t) || 0, people: tftTodayPeople(rows)};
+    // 서버가 t 를 보냈으면 그게 정답이다(빈 배열 '오늘 0판'도 그대로 믿는다)
+    if (t && t.t && typeof t.t.length === "number"){
+      var games = (t.c && t.c.t) || 0;
+      if (!games && t.t.length){
+        games = t.t.reduce(function(a, r){ return Math.max(a, r[2] || 0); }, 0);   // c 가 없으면 가장 많이 돈 판수로
+      }
+      return {rows: t.t, games: games, people: tftTodayPeople(t.t)};
+    }
+    // 예전 data.json(t.t 없음) — 최근 매치에 실린 오늘 판에서 다시 센다
     return tftTodayFromFeed(t);
   }
   function tftTodayRow(r, i, t){
@@ -3399,7 +3438,7 @@ h2{font-size:15px; letter-spacing:-.025em}
     var m = tftPerson(key);
     var tier = null;
     (t && t.r || []).forEach(function(x){ if (!tier && x[0] === key && x[1]) tier = x[1]; });
-    var row = el("article", "ttday" + (i === 0 ? " lead" : ""));
+    var row = el("article", "ttday" + (i === 0 ? " ttd-1st" : ""));
     row.appendChild(el("span", "ttd-rk", String(i + 1)));
     row.appendChild(tftFace(key, m, tier));
     var idb = el("div", "ttd-id");
@@ -3444,7 +3483,7 @@ h2{font-size:15px; letter-spacing:-.025em}
     clear(box);
     var note = document.getElementById("tftTodayNote");
     if (t) paintTodayBadge("tftTodayBoardBadge", t.d);
-    var info = tft ? tftTodayInfo(t) : {rows: [], games: 0, people: 0};
+    var info = t ? tftTodayInfo(t) : {rows: [], games: 0, people: 0};
     if (!info.rows.length){
       if (note) note.textContent = "오늘 함께한 판 없음";
       var card = el("div", "ttdays-empty");
@@ -3588,7 +3627,7 @@ h2{font-size:15px; letter-spacing:-.025em}
     var key = item[0], place = item[1], q = item[2], at = item[3], stage = item[4], secs = item[5],
         lv = item[6], traits = item[7], units = item[8], mid = item[9], mates = item[11] || [];
     var m = tftPerson(key);
-    var card = el("article", "mtc");
+    var card = el("article", "mtc" + (place === 1 ? " first" : ""));
     card.setAttribute("data-mid", mid || "");
     var head = el("button", "mtc-h");
     head.type = "button";
@@ -5143,13 +5182,14 @@ h2{font-size:15px; letter-spacing:-.025em}
 
   /* ---------------- 몇 분 전에 갱신됐는지 (협곡·롤체 모두 헤더에 보인다) ---------------- */
   function agoLabel(ts){
+    /* '몇 분 전 갱신'이 아니라 문장으로 — [굵게 쓸 숫자/방금, 뒤에 붙는 말] 로 나눠 준다 */
     var s = Math.max(0, Math.floor(Date.now() / 1000 - ts));
-    if (s < 60) return "방금 전";
+    if (s < 60) return ["방금", " 자동으로 갱신됐어요!"];
     var m = Math.floor(s / 60);
-    if (m < 60) return m + "분 전";
+    if (m < 60) return [m + "분", " 전에 자동으로 갱신됐어요!"];
     var h = Math.floor(m / 60);
-    if (h < 24) return h + "시간 전";
-    return Math.floor(h / 24) + "일 전";
+    if (h < 24) return [h + "시간", " 전에 자동으로 갱신됐어요!"];
+    return [Math.floor(h / 24) + "일", " 전에 자동으로 갱신됐어요!"];
   }
   function paintAgo(){
     var box = document.getElementById("agoNote"), tx = document.getElementById("agoText");
@@ -5159,7 +5199,10 @@ h2{font-size:15px; letter-spacing:-.025em}
     if (!ts){ box.hidden = true; return; }
     var s = Math.max(0, Math.floor(Date.now() / 1000 - ts));
     box.hidden = false;
-    tx.textContent = agoLabel(ts) + " 갱신";
+    var parts = agoLabel(ts);
+    tx.textContent = "";
+    if (parts[0]){ var b = document.createElement("b"); b.textContent = parts[0]; tx.appendChild(b); }
+    tx.appendChild(document.createTextNode(parts[1]));
     box.classList.toggle("stale", s >= 3600);      // 한 시간이 넘으면 노란 점으로 바꿔 눈에 띄게
   }
   setInterval(paintAgo, 15000);                      // 15초마다 다시 센다 (탭을 다시 열면 즉시 맞는다)

@@ -91,6 +91,7 @@ TFT_LOAD_CAP = 2.6     # GET /api/load 안에서 롤체 갱신(refresh+lookup)�
 TFT_REQ_TIMEOUT = 4.0  # API 요청 하나의 타임아웃(초)
 TFT_PAGE = 10          # (롤체지지 경로에서) 멤버당 받아 두는 최근 판 수
 TFT_FEED = 10          # 화면 '최근 롤체 매치'에 싣는 판 수
+TFT_TODAY_CHIPS = 12   # '오늘의 성적' 카드에 싣는 등수 칩 수(한 계정 하루 판수 상한)
 TFT_LEASE = 25.0       # '수집 중' 표시가 이 시간을 넘으면 죽은 요청으로 보고 다시 잡는다
 TFT_QUEUE_KO = {1100: "랭크", 1090: "일반", 1160: "더블업", 1130: "터보"}
 TFT_LEAGUE_KO = {"RANKED_TFT": "랭크", "RANKED_TFT_DOUBLE_UP": "더블업", "RANKED_TFT_TURBO": "터보"}
@@ -2959,6 +2960,9 @@ def _tft_payload():
     w: [key, epoch(ms), 시너지, 기물, 레벨, 큐]
     u: [key, 칭호, 시너지, 애용기물, 분포, 평균등수, 판수, TOP4, 1등, 평균레벨, 3성 판수, 고코스트%, 한줄평]
     k: {p: 패치, d: [이름, 티어, 비용, 기물], x: [{u,p,w,a,k}]}
+    t: [[key, 평균 등수, 판수, 1등, TOP4, "최근 등수들"]] — '오늘의 성적'. 오늘(KST) 우리 사람 2명 이상이
+       함께한 판에 들어온 계정만, 평균 등수가 낮은(좋은) 순. m(최근 매치)이 10판까지만 담아 오늘 판이
+       잘리는 날에도 오늘 성적은 이 배열로 온전히 센다.
     a: [[key, 사람, 닉네임, 태그]] — 롤체 전용 계정표(10계정). 협곡 members 에 없는 계정이 있다
     L: {matchId: {id, g, q, d, p: [[등수, 이름, 태그, 티어, 레벨, 스테이지, 시너지, 기물, 골드, 멤버key]]}}"""
     cache = _tft_read() or {}
@@ -3060,6 +3064,20 @@ def _tft_payload():
     today_map = _by_day(True)          # 오늘( KST ) 2인 이상이 함께한 판
     all_map = _by_day(False)           # 쌓아 둔 기록까지 포함한 최근 함께한 판
 
+    # 오늘의 성적 — 오늘 함께한 판에 실제로 들어온 계정별 성적(오늘 안 한 멤버는 행이 없다).
+    #   순서: 평균 등수 낮은 순 → 같으면 판수 많은 순 → 1등 많은 순.
+    #   등수 칩은 최근 판부터 TFT_TODAY_CHIPS개만 싣는다(그 이상은 화면에서 +N).
+    today_rows = []
+    for k, arr in today_map.items():
+        ps = [p for _, p in arr if p]
+        if not ps:
+            continue
+        n = len(ps)
+        today_rows.append([k, round(sum(ps) / float(n), 1), n,
+                           sum(1 for p in ps if p == 1), sum(1 for p in ps if p <= 4),
+                           ",".join(str(p) for p in ps[:TFT_TODAY_CHIPS])])
+    today_rows.sort(key=lambda r: (r[1], -r[2], -r[3], r[0]))
+
     def _avg(mapping):
         return {k: (round(sum(p for _, p in arr) / float(len(arr)), 1), len(arr)) for k, arr in mapping.items() if arr}
 
@@ -3112,7 +3130,7 @@ def _tft_payload():
         lobbies = {}
 
     return {"s": cache.get("season") or TFT_SEASON_FALLBACK, "d": day,
-            "b": best, "x": worst, "r": rows, "m": feed,
+            "b": best, "x": worst, "r": rows, "m": feed, "t": today_rows,
             "w": decks, "u": prof, "k": _tft_meta_payload(), "L": lobbies,
             # a: 롤체 탭이 쓰는 계정표 [key, 사람, 닉네임, 태그] — 협곡 payload(state.data.members)에는
             #    없는 롤체 전용 계정(sehyun2)이 있어서 화면은 이 표로 이름·링크를 그린다.

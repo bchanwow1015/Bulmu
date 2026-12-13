@@ -1745,6 +1745,363 @@ footer .credit b{color:#FFE9BE; font-weight:900}
 .patch-note{margin:9px 2px 0; font-size:11px; line-height:1.6; color:var(--faint); word-break:keep-all}
 .patch-empty{margin:0; font-size:12px; color:var(--faint)}
 @media (prefers-reduced-motion:reduce){ *{animation-duration:.001s !important; transition-duration:.001s !important} }
+
+/* =====================================================================
+   2026-12-14 디자인·가독성 폴리시 (전체 화면 전수 점검 후)
+   원칙: OP.GG처럼 수치가 먼저 읽히고, 회색 라벨은 배경에 묻히지 않게,
+        카드 여백·구분선은 한 값으로, 좁은 화면에서 잘리지 않게.
+   ===================================================================== */
+:root{
+  /* 라벨 회색을 한 단계 올려 작은 글씨 대비를 확보 (본문 카드 위 4.5:1 이상) */
+  --faint:#A6B0BF;
+  --dim:#C9D1DE;
+  --gap:10px;              /* 카드 사이 기본 간격 */
+}
+
+/* ---------------- 1. 공통: 섹션 머리 · 기준 문구 · 숫자 ---------------- */
+.sec-head{margin-bottom:10px; align-items:center}
+h2{font-size:15px; letter-spacing:-.025em}
+.sec-note{font-size:11.5px}
+/* 긴 설명 문장이 1180px 폭으로 늘어나 읽기 어려운 문제 — 한 줄 길이를 제한 */
+.sec-sub, .basis, .patch-note, .basis-box ul{max-width:74ch}
+.sec-sub{font-size:11.5px; line-height:1.6; color:var(--faint)}
+/* 수치에 쓰는 자리 — 자리수가 흔들리지 않게 */
+.num, .wr-num b, .d-score b, .k-wr, .aw-c, .bp-wr b, .lr-num b, .rk-rt b,
+.pc-ovr b, .pc-st .s-v, .tduo-avg b, .esp-duel .sc, .nem-wr em{
+  font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1;
+}
+
+/* ---------------- 2. 헤더 — 오늘 승률을 오른쪽 요약 카드로 ---------------- */
+@media (min-width:900px){
+  .hd{display:grid; grid-template-columns:minmax(0,1fr) 368px; column-gap:26px; align-items:start}
+  .hd-top{grid-column:1 / -1; grid-row:1}
+  .webtip{grid-column:1; grid-row:2; justify-self:start}
+  .range{grid-column:1; grid-row:3; margin-top:11px}
+  .agoline{grid-column:1; grid-row:4; margin-top:9px}
+  .winrate{grid-column:2; grid-row:2 / span 3; margin-top:0;
+    display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"num streak" "bar bar" "leg leg";
+    align-content:start; gap:8px 12px; padding:14px 16px 15px; border-radius:14px;
+    background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.012)),var(--panel-2)}
+  .wr-num{grid-area:num; align-items:baseline; gap:7px; min-width:0}
+  .wr-num b{font-size:32px; letter-spacing:-.055em; line-height:.95}
+  .wr-num span{font-size:11.5px; letter-spacing:.01em}
+  .wr-bar{grid-area:bar; height:8px; margin-top:2px}
+  .wr-leg{grid-area:leg; font-size:12.5px; color:var(--dim)}
+  .wr-streak{grid-area:streak; margin-left:0; align-self:start}
+}
+
+/* ---------------- 3. 모드 · 탭 바 ---------------- */
+/* 좁은 화면에서 7탭이 4+3으로 어긋나 보이던 것을 한 줄 7칸(아이콘 위, 글자 아래)으로 */
+@media (max-width:679px){
+  .tabbar{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:2px;
+    padding:4px 3px; border-radius:12px; justify-content:stretch}
+  .tab{flex:0 1 auto; flex-direction:column; gap:3px; padding:7px 0 6px;
+    font-size:10.5px; letter-spacing:-.04em; line-height:1.1; border-radius:8px}
+  .tab .tb-i{font-size:13px; line-height:1}
+}
+@media (max-width:388px){
+  .tab{font-size:9.8px}
+  .tab .tb-i{font-size:11.5px}
+}
+.modebar{margin-top:12px}
+.mode{height:40px}
+
+/* ---------------- 4. 오늘의 Best / Worst ---------------- */
+.duo{gap:var(--gap)}
+.duo-card{padding:14px 15px 15px}
+.d-score{margin-top:11px}
+.d-score b{font-size:30px}
+.d-stats{gap:0 10px; font-size:13px; line-height:1.55}
+.d-eyebrow{letter-spacing:.02em}
+
+/* ---------------- 5. 개인 전체 승률 1등 배너 ---------------- */
+.king{padding:12px 14px 13px; row-gap:4px; gap:6px 12px}
+.k-eyebrow{font-size:11px; letter-spacing:.06em}
+.k-name{font-size:16px}
+.k-wr{font-size:20px}
+.k-n{font-size:11px; color:var(--faint)}
+.k-right .lbl{font-size:11px}
+.k-champ{font-size:12.5px; max-width:170px}
+
+/* ---------------- 6. 오늘 픽 챔피언 (사이드) ---------------- */
+.pk{padding:10px 13px 11px; row-gap:6px}
+.pk-name{font-size:13.5px; letter-spacing:-.03em}
+.pk-rec{font-size:10.5px; font-weight:700; color:var(--dim); letter-spacing:0;
+  background:rgba(255,255,255,.06); border:1px solid var(--line); border-radius:5px; padding:1px 5px}
+.pk-kda{display:inline-flex; align-items:baseline; justify-content:flex-end; gap:4px}
+.pk-kda i{font-style:normal; font-size:10.5px; font-weight:700; color:var(--faint); letter-spacing:.02em}
+.pk-kda b{font-size:13.5px; font-weight:800; color:var(--txt)}
+.pk-champs{gap:6px}
+/* 사이드 섹션 머리의 긴 오른쪽 문구가 "…"로 잘리던 것 — 두 줄 허용 */
+.side .sec-note, .tft-side .sec-note{white-space:normal; text-align:right; line-height:1.35; font-size:11px}
+
+/* ---------------- 7. 불무중 멤버 카드 ---------------- */
+.squad{gap:var(--gap)}
+.mcard{padding:12px 13px 13px; gap:9px}
+.m-face{width:48px; height:48px; border-radius:11px}
+.m-real{font-size:15.5px}
+.m-nick{font-size:11.5px}
+.tiers{gap:6px}
+.tier{padding:8px 10px 9px}
+.tier .t-lbl{font-size:10.5px; letter-spacing:.02em}
+/* 승률 숫자를 이 카드의 주인공으로 — 라벨보다 2단계 크게, 흰색에 가깝게 */
+.tier .t-wr{font-size:14.5px; font-weight:800; color:var(--txt)}
+.tier .t-main{margin-top:5px}
+.tier .tem{width:30px; height:23px}
+.tier .t-main b{font-size:12.5px}
+.tier .t-lp{font-size:10.5px}
+.picks .p-lbl{font-size:10.5px; letter-spacing:.02em}
+
+/* ---------------- 8. 누적 MVP · 범인왕 ---------------- */
+.aw-col{padding:10px 13px 6px}
+.aw-h{font-size:11px; letter-spacing:.04em}
+.aw-li{padding:3.5px 0; gap:8px}
+.aw-n{font-size:12.5px}
+.aw-nick{font-size:10.5px}
+.aw-c{font-size:15px; min-width:24px; text-align:right}
+
+/* ---------------- 9. 경기 카드 ---------------- */
+.dgroup{margin-top:16px}
+.dg-head{margin-bottom:8px}
+.mg-head{padding:11px 12px 11px 14px; gap:6px 9px}
+.mg-res{font-size:13.5px; min-width:34px}
+.mg-meta{font-size:12px}
+.mg-cm{font-size:12.5px; margin-top:3px}
+.mg-cm .cm-tag{font-size:9.5px; letter-spacing:.04em; padding:1px 4px}
+.mg-room{font-size:11px}
+/* 넓은 화면: 결과·한줄평·챔피언을 한 줄에 — 가운데가 크게 비던 문제 */
+@media (min-width:1120px){
+  .mg-head{gap:8px 10px}
+  .mg-meta{flex:0 0 auto}
+  .mg-cm{order:2; flex:1 1 180px; margin-top:0; align-items:center; gap:6px}
+  .mg-cm .cm-tag{margin-top:0}
+  .mg-cm .cm-tx{display:block; -webkit-line-clamp:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .mg-picks{order:3; margin-left:0}
+  .mg-caret{order:4; margin-left:2px}
+}
+
+/* ---------------- 10. 사이드 고정 (데스크톱에서 스크롤해도 픽이 따라옴) ---------------- */
+@media (min-width:860px){
+  .side{position:sticky; top:12px; align-self:start}
+}
+
+/* ---------------- 11. 능력치 카드 ---------------- */
+.pane-head{margin-top:16px}
+.cardgrid{gap:12px}
+.pcard{padding:13px 14px 12px; gap:9px}
+/* OVR — 숫자 옆에 단위를 붙여 "60 OVR"로 한 번에 읽히게 */
+.pc-ovr{flex-direction:row; align-items:baseline; gap:3px; padding:0 2px 0 1px}
+.pc-ovr b{font-size:27px; line-height:.95}
+.pc-ovr span{font-size:8.5px; margin-top:0; padding-bottom:2px; letter-spacing:.1em}
+.pc-tier{width:36px; height:40px; border-radius:9px}
+.pc-tier b{font-size:22px}
+.pc-tier i{font-size:6.5px; letter-spacing:.1em}
+.pc-name{font-size:16px}
+.pc-body{grid-template-columns:126px minmax(0,1fr); gap:8px; margin-top:1px}
+.pc-radar .rg-lab{font-size:8.2px; font-weight:800}
+/* 능력치 수치 — 라벨은 11px, 값은 12.5px 굵게, 폭을 고정해 세로 정렬 */
+.pc-st{grid-template-columns:40px minmax(0,1fr) 26px; gap:7px}
+.pc-st .s-lb{font-size:11px; color:var(--dim)}
+.pc-st .s-v{font-size:12.5px; font-weight:800}
+.pc-st .s-bar{height:6px}
+.pc-line{font-size:11.5px; color:var(--dim)}
+.pc-foot{font-size:11px; gap:5px 7px}
+/* 등급 범례 — 390px에서 5+1로 어긋나던 줄바꿈을 3칸 격자로 정리 */
+@media (max-width:619px){
+  .tier-legend{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin-top:9px}
+  .tl{justify-content:flex-start; padding:4px 8px 4px 4px; font-size:10.5px}
+  .tl b{width:16px; height:16px; font-size:9.5px}
+}
+.pane-note{font-size:11px}
+
+/* ---------------- 12. 필승조합 ---------------- */
+.cmp-hero{padding:14px 15px 13px}
+.ch-title{font-size:20px}
+.ch-sub{font-size:11.5px}
+.lane-grid{gap:var(--gap); align-items:start}
+.lane-card{padding:11px 12px 10px; display:flex; flex-direction:column}
+.lane-rows{gap:6px; margin-top:2px}
+/* 라인 승률 — "5판 2승 / 40%" 두 줄로 뭉개지던 수치를 한 줄로, %를 앞세움 */
+.lane-row{grid-template-columns:42px minmax(0,1fr) 104px; gap:8px}
+.lr-num{flex-direction:row; align-items:baseline; justify-content:flex-end; gap:5px; line-height:1.3}
+.lr-num b{font-size:13px; font-weight:900; color:var(--txt)}
+.lr-num i{font-style:normal; font-size:10.5px; color:var(--faint); font-weight:700; letter-spacing:0}
+.lane-row.win .lr-num b{color:#8FF0C0}
+.lane-rest{margin-top:7px; font-size:10.5px}
+.pick-wrap{padding:11px 12px 12px}
+.plan{padding:11px 12px 11px}
+.plan-empty{padding:8px 2px}
+.rank-grid{align-items:start}
+.rank-row{padding:6.5px 0}
+.rk-nm{font-size:12.5px}
+.rk-rt b{font-size:13px}
+.rk-rt span{font-size:10px}
+/* 듀오·트리오 막대와 수치가 붙어 보이던 것 — 수치 칸 폭 고정 */
+.rank-row{grid-template-columns:18px minmax(0,1fr) 54px; gap:8px}
+
+/* ---------------- 13. 천적 ---------------- */
+/* 1180px 폭에 41줄 한 줄씩 — 이름과 승률 사이가 600px 비던 문제. 넓은 화면은 두 칸 */
+@media (min-width:860px){
+  .nem-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
+    border:0; background:transparent; overflow:visible}
+  .nem-row, .nem-row:first-child{border:1px solid var(--line); border-radius:11px; background:var(--panel-2);
+    padding:8px 12px}
+  .nem-row.hot{background:linear-gradient(90deg,rgba(232,64,87,.16),rgba(232,64,87,.05)),var(--panel-2);
+    border-color:rgba(232,64,87,.32)}
+  .nem-row{grid-template-columns:20px 28px minmax(0,1fr) 74px 78px}
+}
+.nem-rk{font-size:11px}
+.nem-nm b{font-size:13px}
+.nem-nm span{font-size:10.5px; color:var(--faint)}
+.nem-kda{font-size:10.5px; color:var(--faint)}
+.nem-wr em{font-size:12px}
+.nem-mini{width:34px; height:3px}
+
+/* ---------------- 14. AI 뉴스 ---------------- */
+/* 속보·팩트체크 상자 높이가 늘어나 아래가 크게 비던 문제 */
+.pp-boxes{align-items:start}
+.studio{padding:15px 15px 13px}
+
+/* ---------------- 15. 패치노트 ---------------- */
+/* 섹션 제목이 이미 버프/너프를 말하는데 행마다 진한 배지가 반복돼 산만하던 것 — 한 단계 낮춤 */
+.pch{padding:9px 10px 10px; gap:10px}
+.pch-name{font-size:13.5px}
+.pch-abil{font-size:11.5px; color:var(--dim)}
+.pch-kind{font-size:9px; letter-spacing:.04em; padding:1px 5px; border:1px solid transparent}
+.pch.buff .pch-kind{color:#9FE8BE; background:rgba(63,191,127,.13); border-color:rgba(63,191,127,.34)}
+.pch.nerf .pch-kind{color:#FFB3BF; background:rgba(232,64,87,.13); border-color:rgba(232,64,87,.34)}
+.pch.adjust .pch-kind{color:#F3D08A; background:rgba(229,180,90,.13); border-color:rgba(229,180,90,.34)}
+.pch.change .pch-kind{color:#C2CAD8; background:rgba(255,255,255,.08); border-color:var(--line-2)}
+.pk-sub{font-size:10.5px; color:var(--faint)}
+
+/* ---------------- 16. LCK 일정 ---------------- */
+@media (min-width:860px){
+  /* 라운드 문구가 혼자 다음 줄로 내려가 카드가 두 줄이 되던 것 — 오른쪽 끝에 붙임 */
+  .esp-duel{flex-wrap:nowrap; gap:7px}
+  .esp-duel .tm{max-width:34%}
+  .esp-duel .rd{flex:0 0 auto; margin-left:auto; text-align:right; max-width:38%}
+  .esp-row{padding:9px 12px}
+}
+.esp-when b{font-size:12.5px}
+.esp-when span{font-size:10.5px}
+
+/* ---------------- 17. 롤체(TFT) ---------------- */
+.tft-hero{padding:14px 16px 15px}
+.th-title{font-size:19px}
+.th-sub{font-size:12px; color:var(--dim)}
+.tduo-avg b{font-size:27px}
+.tduo-sub{font-size:11px; color:var(--faint)}
+.tft-m{padding:11px 12px}
+.tft-place{width:36px; height:36px; font-size:14.5px}
+.tft-m{grid-template-columns:36px minmax(0,1fr)}
+.tft-mname{font-size:13.5px}
+.tft-chip{font-size:10px; padding:2px 6px}
+.ttr{font-size:10px; padding:1px 6px 1px 2px}
+.wdc{padding:12px 13px 13px}
+.wdc-meta{font-size:10.5px; color:var(--faint)}
+.museum{gap:var(--gap); align-items:start}
+.prc{padding:12px 13px 13px}
+.prc-h b{font-size:13.5px}
+.prc-bars{height:70px; max-width:460px; gap:5px}
+.pbar span, .pbar b{font-size:10px}
+.pbar b{color:var(--dim); font-weight:800}
+.prc-say{font-size:11.5px; color:var(--dim)}
+.prc-si em{font-size:10.5px; color:var(--faint)}
+.dkc{padding:12px 13px 13px}
+.dkc-n{font-size:13.5px}
+.dkc-m{font-size:11px; color:var(--faint)}
+.decks{gap:var(--gap); align-items:start}
+/* 롤체 서열표 — 이름·티어·전적 사이 호흡 정리 */
+.tft-row{padding:10px 12px}
+.tft-real{font-size:14px}
+.tft-tier b{font-size:13px}
+.tft-lp{font-size:10.5px}
+.tft-stats{font-size:11px}
+
+/* ---------------- 18. 접근성/모션 ---------------- */
+.tab:focus-visible, .mode:focus-visible, .refresh:focus-visible{outline:2px solid var(--blue-hi); outline-offset:2px}
+@media (prefers-reduced-motion:reduce){ .wr-bar i{transition:none} }
+
+
+/* ---------------- 19. 2차 조정 (실제 렌더 확인 후) ---------------- */
+/* 헤더: 그리드로 행을 나누면 오늘 승률 카드 높이 때문에 왼쪽 줄 사이가 벌어졌다.
+   카드는 오른쪽 위에 고정하고, 왼쪽 내용은 원래 흐름대로 두어 간격을 되돌린다. */
+@media (min-width:900px){
+  .hd{display:block; position:relative; padding-right:392px}
+  .hd-top{grid-column:auto; grid-row:auto}
+  .webtip{grid-column:auto; grid-row:auto}
+  .range{grid-column:auto; grid-row:auto; margin-top:11px}
+  .agoline{grid-column:auto; grid-row:auto; margin-top:9px}
+  .winrate{position:absolute; top:0; right:0; width:368px; margin-top:0;
+    display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"num streak" "bar bar" "leg leg";
+    align-content:start; gap:8px 12px; padding:14px 16px 15px; border-radius:14px;
+    background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.012)),var(--panel-2)}
+  body[data-mode="tft"] .hd{padding-right:0}
+}
+
+/* 경기 카드 한줄평 — 넓은 화면에서도 두 줄까지는 보이게 (잘린 문장이 남지 않도록) */
+@media (min-width:1120px){
+  .mg-cm .cm-tx{-webkit-line-clamp:2; display:-webkit-box; white-space:normal; overflow:hidden}
+  .mg-cm{align-items:flex-start}
+  .mg-cm .cm-tag{margin-top:1px}
+}
+
+/* 천적 목록: 승률 막대 대신 % 배지 — 0%에서 빈 막대만 남던 것 정리 */
+.nem-mini{display:none}
+.nem-wr em{padding:1px 7px; border-radius:6px; background:rgba(232,64,87,.16);
+  border:1px solid rgba(232,64,87,.34)}
+.nem-wr em.mid{background:rgba(229,180,90,.14); border-color:rgba(229,180,90,.34)}
+.nem-wr em.ok{background:rgba(63,191,127,.14); border-color:rgba(63,191,127,.34)}
+
+/* 대천 배너 — 데스크톱에서 1180px짜리 띠로 늘어나던 것, 카드 폭으로 */
+@media (min-width:680px){
+  .ad-slim{max-width:720px; margin-left:auto; margin-right:auto}
+}
+
+/* AI 뉴스 볼륨 슬라이더가 카드 폭만큼 늘어나던 것 */
+.st-vol{max-width:300px}
+.st-vol .vol-range{max-width:170px}
+
+/* 실시간 레이더 — 좁은 화면에서 문구가 두 줄이 되면 시간·버튼이 아래로 내려가
+   카드 아래가 비어 보이던 것: 한 줄에 시간은 오른쪽, 버튼은 그 옆에 붙인다 */
+@media (max-width:560px){
+  .radar{padding:11px 12px}
+  .rd-row{row-gap:4px}
+  .rd-tx{font-size:12px; line-height:1.4}
+  .rd-time{font-size:11px}
+  .rd-btn{height:26px; padding:0 9px; font-size:11.5px}
+}
+
+/* 능력치 카드 챔피언 칩 — 이름 아래 왼쪽 정렬로 고정 */
+.pc-id{display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:0}
+.pc-pos{margin-top:5px; font-size:10px}
+
+/* 개인 전체 승률 1등 — 좁은 화면에서 대표 챔피언이 오른쪽 끝에 떨어지던 것 */
+@media (max-width:560px){
+  .k-right{margin-left:0; width:100%}
+  .k-champ{max-width:none}
+}
+
+
+/* 헤더 3차: 새로고침은 페이지 오른쪽 끝, 요약 카드는 그 아래로 */
+@media (min-width:900px){
+  .hd{padding-right:0}
+  .range, .agoline{max-width:calc(100% - 392px)}
+  .winrate{top:74px}
+}
+
+
+/* 라인 승률 — %와 판수를 얇은 세로선으로 분리 */
+.lane-row{grid-template-columns:42px minmax(0,1fr) 112px}
+.lr-num i{padding-left:7px; margin-left:1px; border-left:1px solid rgba(255,255,255,.14); line-height:1.25}
+
+
+/* 요약 카드가 모드 전환 바 오른쪽 끝과 겹치지 않게 헤더 아래에 여백을 둔다 */
+@media (min-width:900px){
+  .hd{padding-bottom:42px}
+  body[data-mode="tft"] .hd{padding-bottom:0}
+}
+
 </style>
 </head>
 <body>
@@ -3496,7 +3853,7 @@ footer .credit b{color:#FFE9BE; font-weight:900}
       var row = el("div", "pk");
       var id = el("div", "pk-id");
       id.appendChild(el("span", "pk-name", m.name));
-      id.appendChild(el("span", "pk-rec", m.games + "판 " + m.wins + "승" + (m.games - m.wins) + "패"));
+      id.appendChild(el("span", "pk-rec", m.games + "판 · " + m.wins + "승 " + (m.games - m.wins) + "패"));
       row.appendChild(id);
       var champs = el("div", "pk-champs");
       Object.keys(m.champs).map(function(k){ return m.champs[k]; })
@@ -3507,7 +3864,10 @@ footer .credit b{color:#FFE9BE; font-weight:900}
           champs.appendChild(wrap);
         });
       row.appendChild(champs);
-      row.appendChild(el("span", "pk-kda", "KDA " + num((m.k + m.a) / Math.max(1, m.d), 2)));
+      var kd = el("span", "pk-kda");
+      kd.appendChild(el("i", null, "KDA"));
+      kd.appendChild(el("b", null, num((m.k + m.a) / Math.max(1, m.d), 2)));
+      row.appendChild(kd);
       box.appendChild(row);
     });
   }
@@ -4342,8 +4702,8 @@ footer .credit b{color:#FFE9BE; font-weight:900}
       bar.appendChild(fi);
       row.appendChild(bar);
       var num = el("span", "lr-num");
-      num.appendChild(document.createTextNode(g + "판 " + w + "승"));
       num.appendChild(el("b", null, compPctText(pc)));
+      num.appendChild(el("i", "lr-sub", g + "판 " + w + "승"));
       row.appendChild(num);
       rows.appendChild(row);
     });

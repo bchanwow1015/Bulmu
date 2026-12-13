@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*.tmp
+data/*_inflight
+data/tft_lobby_hold

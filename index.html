@@ -311,6 +311,54 @@ body[data-mode="tft"] .range{display:none}
 .tduo-dot.top{background:rgba(83,131,232,.22); border-color:rgba(131,168,255,.45); color:#CBDBFF}
 .tduo-dot.low{background:rgba(232,64,87,.18); border-color:rgba(232,64,87,.42); color:#FFC0C9}
 
+/* ---------------- 📊 오늘의 성적 — 오늘 함께한 멤버만, 평균 등수 순 ---------------- */
+.ttdays{display:flex; flex-direction:column; gap:8px; min-width:0}
+.ttday{display:grid; grid-template-columns:20px 34px minmax(0,1fr) auto; align-items:center;
+  column-gap:9px; min-width:0; padding:10px 12px; border-radius:13px;
+  background:var(--panel); border:1px solid var(--line)}
+.ttday.lead{border-color:rgba(229,180,90,.40);
+  background:linear-gradient(120deg,rgba(229,180,90,.13),rgba(229,180,90,0) 58%),var(--panel)}
+.ttd-rk{display:grid; place-items:center; width:20px; height:20px; border-radius:6px;
+  font-size:11px; font-weight:800; letter-spacing:-.02em; color:var(--faint);
+  background:rgba(255,255,255,.05); border:1px solid var(--line)}
+.ttday.lead .ttd-rk{color:#241A05; border-color:transparent;
+  background:linear-gradient(180deg,#F7DFA6,#CDA143)}
+.ttday .tft-face{width:34px; height:34px; border-radius:50%; overflow:hidden; flex:0 0 auto;
+  background:#2A2A33; box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.ttday .tft-face img{width:100%; height:100%; object-fit:cover; display:block}
+.ttday .tft-face .tft-em{width:34px; height:34px; object-fit:contain; display:block}
+.ttday.lead .tft-face{box-shadow:0 0 0 2px rgba(229,180,90,.5)}
+.ttd-id{min-width:0}
+.ttd-name{display:block; font-size:13.5px; font-weight:800; letter-spacing:-.03em; line-height:1.2;
+  text-decoration:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ttd-name:hover{text-decoration:underline; text-decoration-color:var(--line-2)}
+.ttd-nick{display:block; margin-top:2px; font-size:10.5px; color:var(--faint);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ttd-avg{display:flex; align-items:baseline; gap:3px; justify-self:end; white-space:nowrap}
+.ttd-avg b{font-size:21px; font-weight:800; letter-spacing:-.045em; line-height:1;
+  font-variant-numeric:tabular-nums}
+.ttday.lead .ttd-avg b{color:var(--gold-hi)}
+.ttd-avg span{font-size:10.5px; font-weight:700; color:var(--faint)}
+.ttd-sub{grid-column:2 / -1; display:flex; align-items:center; gap:0 9px; flex-wrap:wrap;
+  margin-top:7px; font-size:11px; color:var(--faint); font-variant-numeric:tabular-nums}
+.ttd-sub b{color:var(--dim); font-weight:800}
+.ttd-chips{grid-column:2 / -1; display:flex; gap:3px; flex-wrap:wrap; margin-top:6px}
+.ttd-chip{width:20px; height:20px; border-radius:6px; display:grid; place-items:center;
+  font-size:10px; font-weight:800; color:#CBD5E4; background:rgba(255,255,255,.06);
+  border:1px solid var(--line); font-variant-numeric:tabular-nums}
+.ttd-chip.p1{background:linear-gradient(180deg,#F7DFA6,#CDA143); color:#241A05; border-color:transparent}
+.ttd-chip.top{background:rgba(83,131,232,.22); border-color:rgba(131,168,255,.45); color:#CBDBFF}
+.ttd-chip.low{background:rgba(232,64,87,.18); border-color:rgba(232,64,87,.42); color:#FFC0C9}
+.ttd-chip.more{color:var(--faint); background:transparent; border-style:dashed}
+.ttdays-empty{padding:15px 14px 16px; border-radius:13px; border:1px dashed rgba(255,255,255,.14);
+  background:rgba(255,255,255,.025); min-width:0}
+.ttde-t{margin:0; font-size:13.5px; font-weight:800; letter-spacing:-.02em}
+.ttde-s{margin:5px 0 0; font-size:11.5px; color:var(--faint); line-height:1.55; word-break:keep-all}
+@media (max-width:365px){
+  .ttday{grid-template-columns:18px 30px minmax(0,1fr) auto; column-gap:8px; padding:9px 10px}
+  .ttd-avg b{font-size:19px}
+}
+
 /* ---------------- 롤체 매치 카드 (롤체지지 결과 요약 느낌) ---------------- */
 .mtc{display:block; min-width:0; border-radius:13px; background:var(--panel);
   border:1px solid var(--line); overflow:hidden; transition:border-color .18s}
@@ -2102,6 +2150,19 @@ h2{font-size:15px; letter-spacing:-.025em}
   body[data-mode="tft"] .hd{padding-bottom:0}
 }
 
+
+/* 경기 카드 4차: 한줄평이 한 줄에 끼면 끝 단어만 다음 줄로 떨어져 들쭉날쭉했다.
+   넓은 화면에서는 결과·시간·챔피언을 윗줄에, 한줄평은 카드 폭 전체로 두 줄까지. */
+@media (min-width:1120px){
+  .mg-head{gap:5px 10px}
+  .mg-meta{flex:0 0 auto}
+  .mg-picks{order:3; flex-basis:auto; margin-left:0; margin-top:0}
+  .mg-caret{order:4; margin-left:auto}
+  .mg-cm{order:5; flex-basis:100%; margin-top:5px; align-items:flex-start}
+  .mg-cm .cm-tx{display:-webkit-box; -webkit-line-clamp:2; white-space:normal; overflow:hidden}
+  .mg-cm .cm-tag{margin-top:1px}
+}
+
 </style>
 </head>
 <body>
@@ -2639,6 +2700,15 @@ h2{font-size:15px; letter-spacing:-.025em}
 
         <section class="sec">
           <div class="sec-head">
+            <h2 id="h-tfttoday">📊 오늘의 성적<span class="today-badge tft" id="tftTodayBoardBadge" title="오늘(KST) 00:00~23:59 기준">TODAY · 기준</span></h2>
+            <span class="sec-note" id="tftTodayNote">—</span>
+          </div>
+          <p class="sec-sub">오늘(KST) 2명 이상이 함께한 판에 들어온 멤버만 · 평균 등수 낮은 순 · 등수 칩은 최근 판부터(1등 금색 · 2~4등 파랑 · 5~8등 빨강)</p>
+          <div class="ttdays" id="tftToday"><div class="skel h90"></div></div>
+        </section>
+
+        <section class="sec">
+          <div class="sec-head">
             <h2 id="h-tftfeed">최근 롤체 매치</h2>
             <span class="sec-note" id="tftFeedNote">—</span>
           </div>
@@ -2656,7 +2726,7 @@ h2{font-size:15px; letter-spacing:-.025em}
         </section>
       </aside>
 
-      <p class="basis" id="tftBasis">기준: MetaTFT(metatft.com) 공개 기록 · 티어·LP·판수·TOP4는 이번 시즌 리그 값, 평균 등수·1등은 받아 온 최근 판에서 센 값입니다 · 오늘의 롤체의 신 · 운이 없다 운이 · 최근 롤체 매치는 우리 롤체 10계정 중 2명 이상이 같은 판에서 만난 기록만 셈니다(혼자 돌린 판·한 사람의 본캐·부캐끼리 만난 판 제외) · 카드를 누르면 그 판 로비 1~8위가 펼쳐집니다</p>
+      <p class="basis" id="tftBasis">기준: MetaTFT(metatft.com) 공개 기록 · 티어·LP·판수·TOP4는 이번 시즌 리그 값, 평균 등수·1등은 받아 온 최근 판에서 센 값입니다 · 오늘의 롤체의 신 · 운이 없다 운이 · 오늘의 성적 · 최근 롤체 매치는 우리 롤체 10계정 중 2명 이상이 같은 판에서 만난 기록만 셈니다(혼자 돌린 판·한 사람의 본캐·부캐끼리 만난 판 제외) · 오늘의 성적은 오늘 그런 판에 들어온 계정만 평균 등수 낮은 순으로 보여 줍니다 · 카드를 누르면 그 판 로비 1~8위가 펼쳐집니다</p>
     </div>
 
     <div class="ttp" id="ttp-museum" hidden>
@@ -3283,6 +3353,110 @@ h2{font-size:15px; letter-spacing:-.025em}
     return card;
   }
 
+  /* ---------------- 📊 오늘의 성적 (오늘 함께한 멤버만) ---------------- */
+  function tftKstDay(ms){
+    if (!ms) return "";
+    return new Date(Number(ms) + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  }
+  /* 서버가 t.t 를 아직 안 보낸 data.json(예전 스냅샷)을 만났을 때 — 최근 매치(t.m)에서 오늘 판만 다시 센다.
+     이때는 최근 매치에 실린 판(최대 10판)까지만 셀 수 있다. */
+  function tftTodayFromFeed(t){
+    var day = (t && t.d) || "", acc = {}, games = 0;
+    (t.m || []).forEach(function(it){
+      if (!day || tftKstDay(it[3]) !== day) return;
+      games += 1;
+      var mates = (it[11] && it[11].length) ? it[11] : [[it[0], it[1]]];
+      mates.forEach(function(mv){
+        if (!mv || !mv[0] || !mv[1]) return;
+        (acc[mv[0]] = acc[mv[0]] || []).push(mv[1]);
+      });
+    });
+    var rows = Object.keys(acc).map(function(k){
+      var ps = acc[k], n = ps.length;
+      return [k, Math.round(10 * ps.reduce(function(a, b){ return a + b; }, 0) / n) / 10, n,
+              ps.filter(function(p){ return p === 1; }).length,
+              ps.filter(function(p){ return p <= 4; }).length,
+              ps.slice(0, 12).join(",")];
+    });
+    rows.sort(function(a, b){ return (a[1] - b[1]) || (b[2] - a[2]) || (b[3] - a[3]); });
+    return {rows: rows, games: games, people: tftTodayPeople(rows)};
+  }
+  function tftTodayPeople(rows){
+    var who = {};
+    (rows || []).forEach(function(r){
+      var m = tftPerson(r[0]);
+      who[m.real || m.name || r[0]] = 1;
+    });
+    return Object.keys(who).length;
+  }
+  function tftTodayInfo(t){
+    var rows = (t && t.t) || [];
+    if (rows.length) return {rows: rows, games: (t.c && t.c.t) || 0, people: tftTodayPeople(rows)};
+    return tftTodayFromFeed(t);
+  }
+  function tftTodayRow(r, i, t){
+    var key = r[0], avg = r[1], n = r[2] || 0, w1 = r[3] || 0, t4 = r[4] || 0, seq = r[5] || "";
+    var m = tftPerson(key);
+    var tier = null;
+    (t && t.r || []).forEach(function(x){ if (!tier && x[0] === key && x[1]) tier = x[1]; });
+    var row = el("article", "ttday" + (i === 0 ? " lead" : ""));
+    row.appendChild(el("span", "ttd-rk", String(i + 1)));
+    row.appendChild(tftFace(key, m, tier));
+    var idb = el("div", "ttd-id");
+    idb.appendChild(link(tftLink(m), "ttd-name", document.createTextNode(m.real || m.name || key)));
+    idb.appendChild(el("span", "ttd-nick", (m.name || key) + (m.tag ? "#" + m.tag : "")));
+    row.appendChild(idb);
+    var av = el("div", "ttd-avg");
+    av.appendChild(el("b", null, num(avg, 1)));
+    av.appendChild(el("span", null, "등"));
+    row.appendChild(av);
+
+    var sub = el("div", "ttd-sub");
+    sub.appendChild(el("span", null, n + "판"));
+    var a1 = el("span");
+    a1.appendChild(document.createTextNode("1등 "));
+    a1.appendChild(el("b", null, w1 + "회"));
+    sub.appendChild(a1);
+    var a2 = el("span");
+    a2.appendChild(document.createTextNode("TOP4 "));
+    a2.appendChild(el("b", null, t4 + "회"));
+    sub.appendChild(a2);
+    row.appendChild(sub);
+
+    var pl = String(seq).split(",").filter(function(x){ return x !== ""; });
+    if (pl.length){
+      var chips = el("div", "ttd-chips");
+      pl.forEach(function(p, idx){
+        var v = +p;
+        if (!v) return;
+        var c = el("span", "ttd-chip " + tftPlaceCls(v), String(v));
+        c.title = (idx === 0 ? "오늘 마지막 판" : "오늘 최근 " + (idx + 1) + "번째 판") + " · " + v + "등";
+        chips.appendChild(c);
+      });
+      if (n > pl.length) chips.appendChild(el("span", "ttd-chip more", "+" + (n - pl.length)));
+      row.appendChild(chips);
+    }
+    return row;
+  }
+  function renderTftToday(t){
+    var box = document.getElementById("tftToday");
+    if (!box) return;
+    clear(box);
+    var note = document.getElementById("tftTodayNote");
+    if (t) paintTodayBadge("tftTodayBoardBadge", t.d);
+    var info = tft ? tftTodayInfo(t) : {rows: [], games: 0, people: 0};
+    if (!info.rows.length){
+      if (note) note.textContent = "오늘 함께한 판 없음";
+      var card = el("div", "ttdays-empty");
+      card.appendChild(el("p", "ttde-t", "오늘 아직 2인 이상 함께한 롤체 판이 없어요"));
+      card.appendChild(el("p", "ttde-s", "두 명 이상이 같은 판을 돌면 오늘 성적이 여기에 쌓입니다 · 자정(KST)이 지나면 새 날 0판부터"));
+      box.appendChild(card);
+      return;
+    }
+    if (note) note.textContent = "오늘 함께한 " + info.people + "명 · " + info.games + "판";
+    info.rows.forEach(function(r, i){ box.appendChild(tftTodayRow(r, i, t)); });
+  }
+
   /* ---------------- 서열표 ---------------- */
   function renderTftLadder(t){
     var box = document.getElementById("tftLadder");
@@ -3745,6 +3919,8 @@ h2{font-size:15px; letter-spacing:-.025em}
       if (l0){ clear(l0); l0.appendChild(el("p", "tft-empty", "롤체 전적을 아직 불러오지 못했어요. 전적갱신을 눌러 주세요.")); }
       var f0 = document.getElementById("tftFeed");
       if (f0){ clear(f0); f0.appendChild(el("p", "tft-empty", "롤체 전적을 아직 불러오지 못했어요.")); }
+      var td0 = document.getElementById("tftToday");
+      if (td0){ clear(td0); td0.appendChild(el("p", "tft-empty", "롤체 전적을 아직 불러오지 못했어요.")); }
       return;
     }
     var season = document.getElementById("tftSeason");
@@ -3776,6 +3952,7 @@ h2{font-size:15px; letter-spacing:-.025em}
     var stamp = document.getElementById("tftStamp");
     if (stamp) stamp.textContent = (t.m && t.m.length && t.m[0][3]) ? "최근 " + tftRel(t.m[0][3]) : "—";
     renderTftLadder(t);
+    renderTftToday(t);
     renderTftFeed(t);
     renderTftMuseum(t);
     renderTftStyle(t);

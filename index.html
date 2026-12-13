@@ -123,12 +123,15 @@ h1 span{color:var(--blue-hi)}
 .range .dot{color:var(--faint)}
 .autonote{margin-top:7px; display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--faint); letter-spacing:0}
 /* '몇 분 전 갱신' — 협곡·롤체 어느 모드에서든 헤더에 남는다 (autonote 는 롤체에서 숨긴다) */
-.ago{margin-top:7px; display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--faint); letter-spacing:0}
-.ago b{font-weight:700; color:var(--dim); font-variant-numeric:tabular-nums}
-.ago .adot{width:6px; height:6px; flex:0 0 auto; border-radius:50%; background:#7FC59A;
-  box-shadow:0 0 0 3px rgba(127,197,154,.14); animation:blip 2.6s ease-in-out infinite}
-.ago.stale .adot{background:#E5B45A; box-shadow:0 0 0 3px rgba(229,180,90,.14); animation:none}
-.ago.stale b{color:var(--gold)}
+.ago{margin-top:9px; display:inline-flex; align-items:center; gap:8px; padding:6px 12px 6px 10px;
+  border-radius:999px; background:rgba(127,197,154,.12); border:1px solid rgba(127,197,154,.30);
+  font-size:13.5px; font-weight:600; color:#DCEAE0; letter-spacing:-.005em; line-height:1.2}
+.ago #agoText{font-weight:800; color:#F2FBF5; font-variant-numeric:tabular-nums}
+.ago .adot{width:8px; height:8px; flex:0 0 auto; border-radius:50%; background:#7FC59A;
+  box-shadow:0 0 0 3px rgba(127,197,154,.18); animation:blip 2.6s ease-in-out infinite}
+.ago.stale{background:rgba(229,180,90,.12); border-color:rgba(229,180,90,.32); color:#F6E7C8}
+.ago.stale .adot{background:#E5B45A; box-shadow:0 0 0 3px rgba(229,180,90,.18); animation:none}
+.ago.stale #agoText{color:#FFF2D6}
 .autonote .adot{width:6px; height:6px; flex:0 0 auto; border-radius:50%; background:#7FC59A;
   box-shadow:0 0 0 3px rgba(127,197,154,.14); animation:blip 2.6s ease-in-out infinite}
 @keyframes blip{0%,100%{opacity:1} 50%{opacity:.45}}

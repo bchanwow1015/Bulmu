@@ -5265,6 +5265,70 @@ h2{font-size:15px; letter-spacing:-.025em}
   }
 
   /* ==================================================================
+     열린 화면 자동 갱신 — 60초마다 data.json 을 조용히 다시 받아 온다
+     GitHub Actions 가 5분마다 data.json 을 새로 떠 두므로, 탭을 열어 둔 채로도
+     새로고침 없이 그 스냅샷을 받아 화면만 다시 그린다(페이지 리로드 없음).
+     ================================================================== */
+  var POLL_DATA = 60000;                       // 1분
+  var dataTimer = null, dataLastCheck = 0, dataBusy = false;
+
+  /* 화면에 그려진 데이터의 시각(초). fetched_ts 가 없으면 fetched_at(KST)으로 센다 */
+  function dataStamp(d){
+    if (!d) return 0;
+    var ts = Number(d.fetched_ts);
+    if (ts > 0) return Math.floor(ts);
+    var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(String(d.fetched_at || ""));
+    if (!m) return 0;
+    return Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 9, +m[5]) / 1000);
+  }
+
+  /* 새 스냅샷으로 화면만 다시 그린다 — 보던 모드·탭·펼친 경기 카드·스크롤 위치는 그대로 둔다 */
+  function applyFreshData(d){
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    initial = d;
+    render(d);              // state.open(펼친 카드)·curTab·body[data-mode] 는 손대지 않는다
+    paintEmbeddedTabs();    // 열어 둔 하위 탭도 새 값으로 다시 그린다
+    if (y) window.scrollTo(0, y);
+    paintAgo();             // '방금 자동으로 갱신됐어요!'
+  }
+
+  /* 한 번 확인 — 실패는 조용히 넘긴다(에러 배너·backendDown 없이 다음 주기에 다시) */
+  function checkData(){
+    if (dataBusy) return;
+    dataBusy = true;
+    dataLastCheck = Date.now();
+    fetch("./data.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function(d){
+        if (!d || !d.members) return;                    // 모양이 다른 응답은 무시
+        var fresh = dataStamp(d), shown = dataStamp(state.data || initial);
+        if (fresh && fresh > shown) applyFreshData(d);
+      })
+      .catch(function(){ /* 네트워크 일시 오류 — 조용히 무시 */ })
+      .then(function(){ dataBusy = false; scheduleData(); });
+  }
+
+  function scheduleData(){
+    if (dataTimer) clearTimeout(dataTimer);
+    dataTimer = setTimeout(function(){
+      dataTimer = null;
+      if (document.hidden) return;      // 숨어 있는 동안은 세지 않는다 — 돌아올 때 확인한다
+      checkData();
+    }, POLL_DATA);
+  }
+
+  /* 탭으로 돌아오면, 마지막 확인에서 1분이 지났을 때만 바로 한 번 확인한다 */
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) return;
+    if (dataTimer){ clearTimeout(dataTimer); dataTimer = null; }
+    if (Date.now() - dataLastCheck >= POLL_DATA) checkData();
+    else scheduleData();
+  });
+
+  dataLastCheck = Date.now();
+  scheduleData();
+
+  /* ==================================================================
      탭 · 실시간 레이더 · 능력치 카드 · AI 뉴스
      ================================================================== */
   var TAB_NAMES = ["records", "cards", "comp", "nemesis", "news", "patch", "esports"];

@@ -1697,6 +1697,9 @@ footer a:hover{color:var(--blue-hi)}
 .wr-streak[data-kind="loss"][data-hard="1"]{color:#FFDDE2; border-color:rgba(232,64,87,.55);
   background:linear-gradient(150deg,rgba(232,64,87,.34),rgba(140,30,50,.20));
   box-shadow:0 0 0 1px rgba(255,140,155,.14) inset}
+.wr-streak[data-kind="even"]{color:#FFF3C4; border-color:rgba(240,196,88,.55);
+  background:linear-gradient(150deg,rgba(240,196,88,.30),rgba(170,130,36,.16));
+  box-shadow:0 0 0 1px rgba(255,228,150,.12) inset}
 @media (max-width:420px){
   .wr-num b{font-size:19px}
   .wr-num span{font-size:9.5px}
@@ -3005,10 +3008,17 @@ h2{font-size:15px; letter-spacing:-.025em}
   }
 
   /* ---------------- 오늘 승률 막대 ---------------- */
-  /* 스쿼드 연승·연패 배지 — 2연속부터, 연패 3회부터는 경고색 */
-  function renderStreakBadge(st){
+  /* 스쿼드 연승·연패 배지 — 50%면 '신 튜 렁~', 그 외엔 2연속부터, 연패 3회부터는 경고색 */
+  function renderStreakBadge(st, isFifty){
     var badge = document.getElementById("wrStreak");
     if (!badge) return;
+    if (isFifty){
+      badge.textContent = "신 튜 렁~";
+      badge.setAttribute("data-kind", "even");
+      badge.removeAttribute("data-hard");
+      badge.hidden = false;
+      return;
+    }
     var n = (st && st.count && (st.kind === "win" || st.kind === "loss")) ? Math.floor(st.count) : 0;
     if (!(n >= 2)){
       badge.hidden = true;
@@ -3040,8 +3050,8 @@ h2{font-size:15px; letter-spacing:-.025em}
     var loseEl = document.getElementById("wrLose");
     var legEl = document.getElementById("wrLeg");
     var bar = box.querySelector(".wr-bar");
-    renderStreakBadge(s.streak);
     if (!g){
+      renderStreakBadge(s.streak, false);
       if (pctEl){ pctEl.textContent = "0%"; pctEl.style.color = "var(--faint)"; }
       if (winEl) winEl.style.width = "0%";
       if (loseEl) loseEl.style.width = "0%";
@@ -3052,8 +3062,9 @@ h2{font-size:15px; letter-spacing:-.025em}
     if (bar) bar.classList.remove("empty");
     var pct = s.winrate;
     if (pct === null || pct === undefined) pct = 100 * w / g;
+    var pctNum = Math.round(pct * 10) / 10;
+    renderStreakBadge(s.streak, pctNum === 50);
     if (pctEl){
-      var pctNum = Math.round(pct * 10) / 10;
       pctEl.textContent = (pctNum % 1 === 0 ? String(pctNum.toFixed(0)) : pctNum.toFixed(1)) + "%";
       pctEl.style.color = pct >= 60 ? "var(--blue-hi)" : pct >= 40 ? "var(--gold-hi)" : "var(--red-hi)";
     }

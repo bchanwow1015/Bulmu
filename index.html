@@ -1699,7 +1699,10 @@ footer a:hover{color:var(--blue-hi)}
   box-shadow:0 0 0 1px rgba(255,140,155,.14) inset}
 .wr-streak[data-kind="even"]{color:#FFF3C4; border-color:rgba(240,196,88,.55);
   background:linear-gradient(150deg,rgba(240,196,88,.30),rgba(170,130,36,.16));
-  box-shadow:0 0 0 1px rgba(255,228,150,.12) inset}
+  box-shadow:0 0 0 1px rgba(255,228,150,.12) inset;
+  padding:2px 9px 2px 4px; gap:5px}
+.wr-streak-ico{width:18px; height:18px; border-radius:50%; object-fit:cover; object-position:center 20%;
+  flex:0 0 auto; border:1px solid rgba(255,235,160,.45)}
 @media (max-width:420px){
   .wr-num b{font-size:19px}
   .wr-num span{font-size:9.5px}
@@ -3013,7 +3016,7 @@ h2{font-size:15px; letter-spacing:-.025em}
     var badge = document.getElementById("wrStreak");
     if (!badge) return;
     if (isFifty){
-      badge.textContent = "⚖️ 신 튜 렁~";
+      badge.innerHTML = '<img class="wr-streak-ico" src="shinturung.jpg" alt=""><span>신 튜 렁~</span>';
       badge.setAttribute("data-kind", "even");
       badge.removeAttribute("data-hard");
       badge.hidden = false;

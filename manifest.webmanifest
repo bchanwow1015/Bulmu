@@ -1,11 +1,11 @@
 {
-  "name": "불무중 롤 전적",
-  "short_name": "불무중 롤",
+  "name": "불무중 전적 사이트",
+  "short_name": "불무중 전적 사이트",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
-  "background_color": "#0b0f17",
-  "theme_color": "#0b0f17",
+  "background_color": "#1E1E24",
+  "theme_color": "#1E1E24",
   "lang": "ko",
   "dir": "ltr",
   "icons": [

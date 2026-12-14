@@ -66,7 +66,8 @@ a{color:inherit}
 .tft-board > .basis{grid-column:1 / -1; margin-top:0}
 @media (min-width:860px){
   .tft-board{grid-template-columns:minmax(0,1fr) 320px; gap:20px}
-  .tft-side{position:sticky; top:12px}
+  /* 오른쪽 서열표는 스크롤을 따라오지 않고 문서와 함께 위로 올라간다 */
+  .tft-side{position:static}
   /* 사이드바 폭에서는 서열표 한 줄을 좁은 모양으로 (넓은 화면용 5열은 본문에서만) */
   .tft-side .tft-row{grid-template-columns:16px 36px minmax(0,1fr) auto}
   .tft-side .tft-stats{grid-column:1 / -1; border-top:1px solid var(--line); padding-top:7px;
@@ -1513,8 +1514,8 @@ footer a:hover{color:var(--blue-hi)}
 .news-empty{padding:20px 14px; text-align:center; font-size:13px; color:var(--faint); line-height:1.6}
 
 /* ---------------- 천안 본가 모임 광고 배너 (12.18 금) ---------------- */
-/* 스크롤을 따라 내려오지 않게 — 문서 흐름 안에서 상단 좌측에 머문다 (.wrap 기준 절대 위치) */
-.adrail{position:absolute; left:-234px; top:112px; transform:none; width:216px; z-index:30; display:none}
+/* 스크롤을 따라 내려온다 — 화면 왼쪽에 고정(fixed), 세로 가운데 */
+.adrail{position:fixed; left:max(14px, calc(50% - 822px)); top:50%; transform:translateY(-50%); width:216px; z-index:30; display:none}
 .ad-card{position:relative; overflow:hidden; border-radius:17px; padding:13px 13px 16px; cursor:default;
   background:linear-gradient(172deg,#241442 0%,#3B1A6E 34%,#69279C 64%,#A845C2 92%,#FFD074 100%);
   border:1px solid rgba(255,255,255,.3);
@@ -1955,9 +1956,9 @@ h2{font-size:15px; letter-spacing:-.025em}
   .mg-caret{order:4; margin-left:2px}
 }
 
-/* ---------------- 10. 사이드 고정 (데스크톱에서 스크롤해도 픽이 따라옴) ---------------- */
+/* ---------------- 10. 사이드 칼럼 (스크롤해도 따라오지 않음 — 문서와 함께 올라감) ---------------- */
 @media (min-width:860px){
-  .side{position:sticky; top:12px; align-self:start}
+  .side{position:static; align-self:start}
 }
 
 /* ---------------- 11. 능력치 카드 ---------------- */

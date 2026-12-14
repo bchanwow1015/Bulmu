@@ -1513,7 +1513,8 @@ footer a:hover{color:var(--blue-hi)}
 .news-empty{padding:20px 14px; text-align:center; font-size:13px; color:var(--faint); line-height:1.6}
 
 /* ---------------- 천안 본가 모임 광고 배너 (12.18 금) ---------------- */
-.adrail{position:fixed; left:max(14px, calc(50% - 822px)); top:50%; transform:translateY(-50%); width:216px; z-index:30; display:none}
+/* 스크롤을 따라 내려오지 않게 — 문서 흐름 안에서 상단 좌측에 머문다 (.wrap 기준 절대 위치) */
+.adrail{position:absolute; left:-234px; top:112px; transform:none; width:216px; z-index:30; display:none}
 .ad-card{position:relative; overflow:hidden; border-radius:17px; padding:13px 13px 16px; cursor:default;
   background:linear-gradient(172deg,#241442 0%,#3B1A6E 34%,#69279C 64%,#A845C2 92%,#FFD074 100%);
   border:1px solid rgba(255,255,255,.3);
@@ -2751,7 +2752,7 @@ h2{font-size:15px; letter-spacing:-.025em}
 
     <div class="ttp tft-board" id="ttp-board">
       <div class="tft-main">
-        <section class="sec">
+        <section class="sec" id="tftDuoSec">
           <div class="sec-head">
             <h2 id="h-tftduo">👑 오늘의 롤체의 신 &amp; 💀 운이 없다 운이<span class="today-badge tft" id="tftTodayBadge" title="오늘(KST) 00:00~23:59 기준">TODAY · 기준</span></h2>
             <span class="sec-note" id="tftDuoNote">2인 이상 함께한 판 기준</span>
@@ -3986,8 +3987,10 @@ h2{font-size:15px; letter-spacing:-.025em}
 
   function renderTft(t){
     if (!t){
+      var ds0 = document.getElementById("tftDuoSec");
+      if (ds0) ds0.hidden = true;
       var b0 = document.getElementById("tftDuo");
-      if (b0){ clear(b0); b0.appendChild(tftEmptyDuo("롤체 전적을 아직 불러오지 못했어요", "전적갱신을 누르거나 잠시 뒤 다시 열어 주세요")); }
+      if (b0) clear(b0);
       var l0 = document.getElementById("tftLadder");
       if (l0){ clear(l0); l0.appendChild(el("p", "tft-empty", "롤체 전적을 아직 불러오지 못했어요. 전적갱신을 눌러 주세요.")); }
       var f0 = document.getElementById("tftFeed");
@@ -3999,10 +4002,12 @@ h2{font-size:15px; letter-spacing:-.025em}
     var season = document.getElementById("tftSeason");
     if (season) season.textContent = String(t.s || "").replace("set", "") || "—";
     var duo = document.getElementById("tftDuo");
+    var hasTodayDuo = !!(t && ((t.b && t.b.sc === "today") || (t.x && t.x.sc === "today")));
+    var duoSec = document.getElementById("tftDuoSec");
+    if (duoSec) duoSec.hidden = !hasTodayDuo;
     if (duo){
       clear(duo);
-      if (!t.b && !t.x) duo.appendChild(tftEmptyDuo());
-      else {
+      if (hasTodayDuo){
         duo.appendChild(tftDuoCard("best", t.b, t));
         duo.appendChild(tftDuoCard("worst", t.x, t));
       }

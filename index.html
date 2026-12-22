@@ -2269,13 +2269,38 @@ h2{font-size:15px; letter-spacing:-.025em}
 .lcp-name{flex:1 1 auto; min-width:0; font-size:11.5px; font-weight:600; color:var(--dim); line-height:1.25;
   white-space:normal; overflow-wrap:anywhere; word-break:break-word}
 .lcp.me .lcp-name{color:var(--txt); font-weight:800}
-.lcp-r2{display:flex; align-items:center; gap:4px; min-width:0}
+.lcp-r2{display:flex; flex-wrap:wrap; align-items:center; gap:2px 4px; min-width:0}
 .lcp.e .lcp-r2{flex-direction:row-reverse}
 .lcp-r2 .pr-out{font-size:9px}
 .lcp-r1 .sc-badge{flex:0 0 auto; font-size:9px; padding:1px 3px}
-.lcp-tier{flex:0 0 auto; display:inline-flex; align-items:center; gap:1px}
-.lcp-tier img{width:14px; height:11px; object-fit:contain; display:block}
-.lcp-tier i{font-style:normal; font-size:9px; font-weight:800; color:var(--faint); letter-spacing:0}
+/* 티어 배지 — 엠블럼과 티어 코드(S2·P2·E4…)를 티어 색 칩으로 묶어 모바일에서도 선명하게 보인다 */
+.lcp-tier{flex:0 0 auto; display:inline-flex; align-items:center; gap:3px; padding:2px 6px 2px 3px;
+  border-radius:999px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.07);
+  line-height:1; white-space:nowrap}
+.lcp.e .lcp-tier{flex-direction:row-reverse; padding:2px 3px 2px 6px}
+.lcp-tier img{width:18px; height:18px; object-fit:contain; display:block; flex:0 0 auto}
+.lcp-tier i{font-style:normal; font-size:11px; font-weight:800; color:var(--txt); letter-spacing:0;
+  line-height:1; font-variant-numeric:tabular-nums}
+.lcp-tier.t-iron{border-color:rgba(150,156,168,.45); background:rgba(150,156,168,.15)}
+.lcp-tier.t-iron i{color:#CDD2DA}
+.lcp-tier.t-bronze{border-color:rgba(196,126,72,.52); background:rgba(176,112,64,.20)}
+.lcp-tier.t-bronze i{color:#F0BE93}
+.lcp-tier.t-silver{border-color:rgba(174,190,210,.48); background:rgba(163,179,198,.16)}
+.lcp-tier.t-silver i{color:#DCE5F0}
+.lcp-tier.t-gold{border-color:rgba(228,171,64,.58); background:rgba(214,158,48,.20)}
+.lcp-tier.t-gold i{color:#FFD978}
+.lcp-tier.t-platinum{border-color:rgba(64,200,184,.55); background:rgba(50,188,170,.19)}
+.lcp-tier.t-platinum i{color:#86EADF}
+.lcp-tier.t-emerald{border-color:rgba(52,190,108,.55); background:rgba(44,178,98,.20)}
+.lcp-tier.t-emerald i{color:#77EDAA}
+.lcp-tier.t-diamond{border-color:rgba(90,165,255,.58); background:rgba(80,155,255,.20)}
+.lcp-tier.t-diamond i{color:#A6D2FF}
+.lcp-tier.t-master{border-color:rgba(178,126,255,.58); background:rgba(168,116,255,.21)}
+.lcp-tier.t-master i{color:#D8B8FF}
+.lcp-tier.t-grandmaster{border-color:rgba(255,96,96,.60); background:rgba(255,86,86,.20)}
+.lcp-tier.t-grandmaster i{color:#FFA6A6}
+.lcp-tier.t-challenger{border-color:rgba(255,214,102,.66); background:linear-gradient(180deg,rgba(255,222,130,.24),rgba(125,211,252,.16))}
+.lcp-tier.t-challenger i{color:#FFE9A8}
 .lcp-rate{margin-left:auto; flex:0 0 auto; font-size:12px; font-weight:800; color:var(--txt); line-height:1.15;
   font-variant-numeric:tabular-nums; white-space:nowrap}
 .lcp-rate i{display:none; font-style:normal; font-size:9px; font-weight:700; color:var(--faint); margin-right:3px}
@@ -2309,7 +2334,10 @@ h2{font-size:15px; letter-spacing:-.025em}
   .lcp-art .cart.xs{width:24px; height:24px; border-radius:5px; font-size:10px}
   .lcp-art .vsp .sp{width:11px; height:11px}
   .lcp-name{font-size:11px}
-  .lcp-tier i{display:none}
+  .lcp-tier{gap:2px; padding:1px 5px 1px 2px}
+  .lcp.e .lcp-tier{padding:1px 2px 1px 5px}
+  .lcp-tier img{width:16px; height:16px}
+  .lcp-tier i{font-size:10.5px}
   .lcp-stats{font-size:10px; gap:1px 3px}
   .lcp-st b{font-size:11px}
   .lcp-gear .it{width:14px; height:14px}
@@ -2320,6 +2348,10 @@ h2{font-size:15px; letter-spacing:-.025em}
   .lcp-top{gap:7px}
   .lcp-art .cart.xs{width:34px; height:34px; font-size:13px}
   .lcp-name{font-size:12.5px}
+  .lcp-tier{gap:3px; padding:2px 7px 2px 3px}
+  .lcp.e .lcp-tier{padding:2px 3px 2px 7px}
+  .lcp-tier img{width:20px; height:20px}
+  .lcp-tier i{font-size:11.5px}
   .lcp-rate{font-size:13px}
   .lcp-rate i{display:inline}
   .lcp-stats{display:flex; flex-wrap:wrap; gap:2px 10px; font-size:11px}
@@ -2342,6 +2374,10 @@ h2{font-size:15px; letter-spacing:-.025em}
   .lcp-art .cart.xs{width:36px; height:36px; font-size:14px}
   .lcp-art .vsp .sp{width:13px; height:13px}
   .lcp-name{font-size:13px}
+  .lcp-tier{gap:4px; padding:2px 9px 2px 4px}
+  .lcp.e .lcp-tier{padding:2px 4px 2px 9px}
+  .lcp-tier img{width:24px; height:24px}
+  .lcp-tier i{font-size:12.5px}
   .lcp-r1 .sc-badge{font-size:10px; padding:2px 4px}
   .lcp-rate{font-size:13.5px}
   .lcp-rate i{display:inline}
@@ -4382,11 +4418,11 @@ h2{font-size:15px; letter-spacing:-.025em}
     var file = TIER_BY_CODE[m[1]];
     if (!file) return null;
     var div = m[2] ? (TIER_DIV_KO[m[2]] || "") : "";
-    var wrap = el("span", "lcp-tier");
+    var wrap = el("span", "lcp-tier t-" + file);
     var img = document.createElement("img");
     img.src = "tiers/" + file + ".png";
     img.alt = TIER_KO_FILE[file] + (div ? " " + div : "") + " 티어";
-    img.width = 14; img.height = 11; img.loading = "lazy";
+    img.width = 24; img.height = 24; img.loading = "lazy";
     wrap.appendChild(img);
     wrap.appendChild(el("i", null, String(code).toUpperCase()));
     wrap.title = "티어 " + TIER_KO_FILE[file] + (div ? " " + div : "");

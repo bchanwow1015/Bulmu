@@ -147,7 +147,14 @@ TFT_MEMBER_BY_FULL = {(m["name"] + "#" + m["tag"]).lower(): m["key"] for m in TF
 TFT_PERSON_OF = {m["key"]: m["real"] for m in TFT_MEMBERS}
 # 필승조합 탭 — 상세의 진영 5칸 순서가 실제 라인 순서다 (인게임 스카우팅의 LANE_BY_SLOT 과 같은 규칙)
 LANE_NAMES = ("탑", "정글", "미드", "원딜", "서폿")
+LANE_INDEX = {name: i for i, name in enumerate(LANE_NAMES)}
 COMP_NO_LANE = ("칼바람", "아레나", "집중포화")   # 라인이 없는 모드 — 라인·조합 집계에서 뺀다
+
+
+def _has_lanes(queue):
+    """소환사의 협곡처럼 라인이 있는 큐인지 — 칼바람·아레나처럼 라인이 없는 모드는 라인을 붙이지 않는다."""
+    q = queue or ""
+    return not any(k in q for k in COMP_NO_LANE)
 COMP_MIN_COMBO = 3          # 듀오·트리오 랭킹에 올리는 최소 '함께 뛴 판'
 
 QUEUE_MAP = {
@@ -931,11 +938,71 @@ def _rows_for(players, team, win, with_lane=False):
                      "rate": _rating(p, win, team_dmg),
                      "dmg": p.get("dmg"), "gold": p.get("gold"), "cs": p.get("cs"),
                      "spells": p.get("spells") or [], "items": p.get("items") or [],
-                     "wp": p.get("wp"), "wk": p.get("wk")})
+                     "wp": p.get("wp"), "wk": p.get("wk"), "tier": p.get("tier")})
         if with_lane and len(plist) == 5 and idx < len(LANE_NAMES):
             rows[-1]["pos"] = LANE_NAMES[idx]
     rows.sort(key=lambda r: -r["rate"])
     return rows
+
+
+def _lane_sorted_rows(rows):
+    """5인 로스터가 탑·정글·미드·원딜·서폿을 하나씩 다 갖고 있으면 그 순서로 정렬한다.
+    라인이 없거나(칼바람 등)·5인이 아니면 기존 순서(평점순) 그대로 — 라인별 맞대결 비교의 기준."""
+    rows = list(rows or [])
+    if len(rows) != 5:
+        return rows
+    pos = [r.get("pos") for r in rows]
+    if len(set(pos)) == 5 and all(p in LANE_INDEX for p in pos):
+        rows.sort(key=lambda r: LANE_INDEX[r["pos"]])
+    return rows
+
+
+def _apply_lanes_from_players(game, players):
+    """상세 players(진영별 5칸 = 탑·정글·미드·원딜·서폿 순서)로 경기 기록의 빈 pos 를 채운다.
+    예전에 적 팀에 pos 없이 쌓인 기록·기존 누적 기록을 보정할 때 쓴다. 바뀐 게 있으면 True."""
+    if not _has_lanes(game.get("queue")):
+        return False
+    teams = {}
+    for p in players or []:
+        teams.setdefault(p.get("team"), []).append(p)
+    pos_by_full = {}
+    for plist in teams.values():
+        if len(plist) != 5:
+            continue
+        for i, p in enumerate(plist):
+            key = ((p.get("name") or "").strip().lower(), (p.get("tag") or "").strip().lower())
+            if key[0] and i < len(LANE_NAMES):
+                pos_by_full[key] = (LANE_NAMES[i], p.get("tier"))
+    if not pos_by_full:
+        return False
+    changed = False
+    for side in ("allies", "enemies"):
+        rows = game.get(side) or []
+        if len(rows) != 5:
+            continue
+        for r in rows:
+            key = ((r.get("name") or "").strip().lower(), (r.get("tag") or "").strip().lower())
+            hit = pos_by_full.get(key)
+            if not hit:
+                continue
+            pos, tier = hit
+            if r.get("pos") != pos:
+                r["pos"] = pos
+                changed = True
+            if tier and r.get("tier") != tier:
+                r["tier"] = tier
+                changed = True
+    return changed
+
+
+def _repair_lanes(history, details):
+    """누적 기록 전체에 빈 라인 정보를 상세에서 채워 넣는다 (매 빌드마다 — 바뀐 판만 기록)."""
+    changed = False
+    for gid, g in (history or {}).items():
+        players = ((details or {}).get(gid) or {}).get("players") or []
+        if players and _apply_lanes_from_players(g, players):
+            changed = True
+    return changed
 
 
 def _game_from_detail(g, players, ver=DETAIL_VERSION):
@@ -944,11 +1011,12 @@ def _game_from_detail(g, players, ver=DETAIL_VERSION):
     ver은 상세 형식 버전 — 예전 형식으로 만든 기록은 나중에 다시 받아 채운다."""
     ally_team = next((p["team"] for p in players if p.get("me")), players[0]["team"])
     enemy_team = next((t for t in {p["team"] for p in players} if t != ally_team), None)
-    rows = _rows_for(players, ally_team, g["win"], with_lane=True)
+    lane_mode = _has_lanes(g.get("queue"))
+    rows = _rows_for(players, ally_team, g["win"], with_lane=lane_mode)
     mem = [r["who"] for r in rows if r.get("who")]
     if len({PERSON_OF.get(k, k) for k in mem}) < 2:
         return None
-    enemy_rows = _rows_for(players, enemy_team, not g["win"]) if enemy_team else []
+    enemy_rows = _rows_for(players, enemy_team, not g["win"], with_lane=lane_mode) if enemy_team else []
     comment, kind = _one_liner(g["id"], g["win"], g.get("mins"), rows, enemy_rows)
     return {"id": g["id"], "day": _day_of(g.get("ts")), "ts": g.get("ts"),
             "when": g.get("when"), "queue": g.get("queue"), "mins": g.get("mins"),
@@ -1116,6 +1184,9 @@ def _squad(members, details, session, day=None, detail_deadline=None):
         if not entry:
             continue            # 같은 팀 2명 조건을 못 채운 판은 기록하지 않는다
         history[g["id"]] = entry
+        merged = True
+    # 예전에 적 팀 pos 없이 쌓인 기록·라인 빠진 누적 기록을 상세로 보정한다
+    if _repair_lanes(history, details):
         merged = True
     if merged or tries_changed:
         _write_history(history, tries)
@@ -1318,7 +1389,7 @@ def _tally():
 # 화면은 멤버별 최근 판에서 승패·챔피언만 쓴다 (초기 데이터 64KB 한도 안에 들도록)
 GAME_FIELDS = ("win", "draw", "champ", "champ_id")
 ROW_FIELDS = ("name", "tag", "who", "cid", "champ", "k", "d", "a", "kda", "kp", "dshare", "csmin",
-              "rate", "dmg", "gold", "cs", "vision", "cw", "spells", "items", "wp", "wk", "person")
+              "rate", "dmg", "gold", "cs", "vision", "cw", "spells", "items", "wp", "wk", "person", "pos", "tier")
 
 
 def _compact_member(m):
@@ -1352,8 +1423,9 @@ def _compact_nemesis(rows):
 
 
 def _compact_rows(rows):
-    """참가자 행은 ROW_FIELDS 순서의 배열로 내려보낸다 (객체 키만큼 64KB를 잡아먹지 않게)."""
-    return [[p.get(f) for f in ROW_FIELDS] for p in (rows or [])]
+    """참가자 행은 ROW_FIELDS 순서의 배열로 내려보낸다 (객체 키만큼 64KB를 잡아먹지 않게).
+    라인 정보가 있으면 탑→정글→미드→원딜→서폿 순으로 정렬해 내보낸다 — 화면이 같은 라인끼리 나란히 비교할 수 있게."""
+    return [[p.get(f) for f in ROW_FIELDS] for p in _lane_sorted_rows(rows)]
 
 
 def _compact(data):

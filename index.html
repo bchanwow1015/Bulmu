@@ -2223,6 +2223,141 @@ h2{font-size:15px; letter-spacing:-.025em}
 .mtc.first::before{content:""; position:absolute; inset:0 auto 0 0; width:3px; z-index:1;
   background:var(--prism)}
 
+/* =====================================================================
+   경기 카드 5차 — 라인별 맞대결 (탑 · 정글 · 미드 · 원딜 · 서폿)
+   펼친 카드에서 양 팀 5명을 같은 라인끼리 좌우로 맞대어 나란히 비교한다.
+   좁은 화면: 아군 | 라인 | 적군 3칸, 넓은 화면(1120px+): 수치를 한 줄로 펼침.
+   ===================================================================== */
+.mg-pk{display:inline-flex; align-items:center; gap:2px; flex:0 0 auto; min-width:0}
+.mg-li{display:none}
+@media (min-width:1120px){ .mg-li{display:block} }
+
+.mg-teams.lc-wrap{padding:10px}
+.lc{display:flex; flex-direction:column; gap:8px; min-width:0}
+.lc-head{display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:6px; padding:0 2px}
+.lc-side{display:flex; align-items:center; flex-wrap:wrap; gap:2px 6px; min-width:0}
+.lc-side.e{justify-content:flex-end; text-align:right}
+.lc-side > b{font-size:12.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
+.lc-side.a > b{color:var(--blue-hi)}
+.lc-side.e > b{color:var(--red-hi)}
+.lc-res{font-size:10.5px; font-weight:800; padding:1px 5px; border-radius:4px; white-space:nowrap}
+.lc-res.win{color:var(--blue-hi); background:rgba(83,131,232,.18); border:1px solid rgba(83,131,232,.40)}
+.lc-res.loss{color:var(--red-hi); background:rgba(232,64,87,.16); border:1px solid rgba(232,64,87,.36)}
+.lc-tot{font-size:11px; color:var(--faint); white-space:nowrap}
+.lc-vs{font-size:10px; font-weight:800; letter-spacing:.08em; color:var(--faint)}
+.lc-rows{display:flex; flex-direction:column; gap:5px; min-width:0}
+.lc-row{display:grid; grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr); gap:4px; align-items:stretch; min-width:0}
+.lc-lane{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-width:0;
+  border-radius:8px; background:rgba(255,255,255,.05); padding:4px 0}
+.lc-lane .li{width:16px; height:16px}
+.lc-lane span{font-size:9.5px; font-weight:800; letter-spacing:-.02em; color:var(--dim); line-height:1; white-space:nowrap}
+
+.lcp{display:flex; flex-direction:column; gap:4px; min-width:0; padding:5px 6px; border-radius:8px;
+  border:1px solid transparent; background:rgba(255,255,255,.035)}
+.lcp.a{background:rgba(83,131,232,.08); border-color:rgba(83,131,232,.18)}
+.lcp.e{background:rgba(232,64,87,.07); border-color:rgba(232,64,87,.16)}
+.lcp.me{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.lcp-top{display:flex; align-items:center; gap:5px; min-width:0}
+.lcp.e .lcp-top{flex-direction:row-reverse}
+.lcp-art{display:flex; align-items:center; gap:2px; flex:0 0 auto}
+.lcp.e .lcp-art{flex-direction:row-reverse}
+.lcp-art .cart.xs{width:28px; height:28px; font-size:11px; border-radius:6px}
+.lcp-art .vsp .sp{width:12px; height:12px; border-radius:2px}
+.lcp-id{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px}
+.lcp-r1{display:flex; align-items:center; gap:3px; min-width:0}
+.lcp.e .lcp-r1{flex-direction:row-reverse}
+.lcp-name{flex:1 1 auto; min-width:0; font-size:11.5px; font-weight:600; color:var(--dim); line-height:1.25;
+  white-space:normal; overflow-wrap:anywhere; word-break:break-word}
+.lcp.me .lcp-name{color:var(--txt); font-weight:800}
+.lcp-r2{display:flex; align-items:center; gap:4px; min-width:0}
+.lcp.e .lcp-r2{flex-direction:row-reverse}
+.lcp-r2 .pr-out{font-size:9px}
+.lcp-r1 .sc-badge{flex:0 0 auto; font-size:9px; padding:1px 3px}
+.lcp-tier{flex:0 0 auto; display:inline-flex; align-items:center; gap:1px}
+.lcp-tier img{width:14px; height:11px; object-fit:contain; display:block}
+.lcp-tier i{font-style:normal; font-size:9px; font-weight:800; color:var(--faint); letter-spacing:0}
+.lcp-rate{margin-left:auto; flex:0 0 auto; font-size:12px; font-weight:800; color:var(--txt); line-height:1.15;
+  font-variant-numeric:tabular-nums; white-space:nowrap}
+.lcp-rate i{display:none; font-style:normal; font-size:9px; font-weight:700; color:var(--faint); margin-right:3px}
+.lcp-stats{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px 4px; min-width:0;
+  font-size:10px; line-height:1.35}
+.lcp.e .lcp-stats{justify-items:end}
+.lcp-st{display:inline-flex; align-items:baseline; gap:2px; min-width:0; white-space:nowrap}
+.lcp-st i{font-style:normal; font-size:9px; font-weight:700; color:var(--faint)}
+.lcp-st b{font-size:11px; font-weight:700; color:var(--txt)}
+.lcp-st em{font-style:normal; font-size:9px; color:var(--faint); display:none}
+.lcp-st.kda i{display:none}
+.lcp-st.kda em{display:none}
+.lcp-st .d-full{display:none}
+.lcp-st .d-k{display:inline}
+.lcp-dmabar{display:block; height:4px; border-radius:2px; background:rgba(255,255,255,.10); overflow:hidden}
+.lcp-dmabar i{display:block; height:100%; border-radius:2px}
+.lcp.a .lcp-dmabar i{background:linear-gradient(90deg,#3E6FD9,#6E9BFF)}
+.lcp.e .lcp-dmabar i{margin-left:auto; background:linear-gradient(90deg,#C6443B,#E8543F)}
+.lcp-gear{display:flex; flex-wrap:wrap; gap:2px; min-width:0}
+.lcp.e .lcp-gear{justify-content:flex-end}
+.lcp-gear .it{width:15px; height:15px; border-radius:3px}
+.lc-legend{font-size:10px; color:var(--faint); text-align:center; letter-spacing:0; line-height:1.4; word-break:keep-all}
+
+@media (max-width:400px){
+  .mg-teams.lc-wrap{padding:8px}
+  .lc-row{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr); gap:3px}
+  .lc-lane .li{width:14px; height:14px}
+  .lc-lane span{font-size:9px}
+  .lcp{padding:4px 5px; gap:3px}
+  .lcp-top{gap:4px}
+  .lcp-art .cart.xs{width:24px; height:24px; border-radius:5px; font-size:10px}
+  .lcp-art .vsp .sp{width:11px; height:11px}
+  .lcp-name{font-size:11px}
+  .lcp-tier i{display:none}
+  .lcp-stats{font-size:10px; gap:1px 3px}
+  .lcp-st b{font-size:11px}
+  .lcp-gear .it{width:14px; height:14px}
+}
+
+/* 중간 폭(태블릿·작은 PC 창): 수치를 한 줄로 펼치고 부가 수치(분당 CS·딜지분·킬관여)도 보인다 */
+@media (min-width:560px){
+  .lcp-top{gap:7px}
+  .lcp-art .cart.xs{width:34px; height:34px; font-size:13px}
+  .lcp-name{font-size:12.5px}
+  .lcp-rate{font-size:13px}
+  .lcp-rate i{display:inline}
+  .lcp-stats{display:flex; flex-wrap:wrap; gap:2px 10px; font-size:11px}
+  .lcp.e .lcp-stats{justify-content:flex-end}
+  .lcp-st i{font-size:10px}
+  .lcp-st b{font-size:12px}
+  .lcp-st em{display:inline; font-size:10px}
+  .lcp-st.kda i{display:inline}
+  .lcp-st.kda em{display:inline}
+  .lcp-gear .it{width:18px; height:18px}
+}
+
+@media (min-width:1120px){
+  .lc-row{grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr); gap:8px}
+  .lc-lane{border-radius:10px; padding:6px 0}
+  .lc-lane .li{width:20px; height:20px}
+  .lc-lane span{font-size:11px}
+  .lcp{padding:7px 9px; gap:5px}
+  .lcp-top{gap:8px}
+  .lcp-art .cart.xs{width:36px; height:36px; font-size:14px}
+  .lcp-art .vsp .sp{width:13px; height:13px}
+  .lcp-name{font-size:13px}
+  .lcp-r1 .sc-badge{font-size:10px; padding:2px 4px}
+  .lcp-rate{font-size:13.5px}
+  .lcp-rate i{display:inline}
+  .lcp-stats{display:flex; flex-wrap:wrap; gap:2px 12px; font-size:11.5px}
+  .lcp-st i{font-size:10.5px}
+  .lcp-st b{font-size:12px}
+  .lcp-st em{font-size:10px}
+  .lcp-st.kda i{display:inline}
+  .lcp-st.kda em{display:inline}
+  .lcp-st .d-full{display:inline}
+  .lcp-st .d-k{display:none}
+  .lcp-gear .it{width:20px; height:20px; border-radius:4px}
+  .lc-side > b{font-size:13.5px}
+  .lc-tot{font-size:12px}
+}
+
 </style>
 </head>
 <body>
@@ -2880,7 +3015,8 @@ h2{font-size:15px; letter-spacing:-.025em}
 
   /* 참가자 행은 서버가 ROW_KEYS 순서의 배열로 내려준다 (64KB 한도) — 화면에서 객체로 되돌린다 */
   var ROW_KEYS = ["name","tag","who","cid","champ","k","d","a","kda","kp","dshare","csmin",
-                  "rate","dmg","gold","cs","vision","cw","spells","items","wp","wk","person"];
+                  "rate","dmg","gold","cs","vision","cw","spells","items","wp","wk","person",
+                  "pos", "tier"];
   function rowObj(a){
     if (!a || !a.length) return a;
     if (!Array.isArray(a)) return a;
@@ -4211,6 +4347,163 @@ h2{font-size:15px; letter-spacing:-.025em}
     if (v === null || v === undefined || isNaN(v)) return "-";
     return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   }
+  function fmtK(v){
+    if (v === null || v === undefined || isNaN(v)) return "-";
+    return v >= 1000 ? (v / 1000).toFixed(1) + "K" : String(Math.round(v));
+  }
+
+  /* ---------------- 라인별 맞대결 — 탑·정글·미드·원딜·서폿 순서로 양 팀을 나란히 ---------------- */
+  var LANE_LIST = ["탑", "정글", "미드", "원딜", "서폿"];
+  var LANE_IX = { "탑":0, "정글":1, "미드":2, "원딜":3, "서폿":4 };
+  function laneComplete(rows){
+    if (!rows || rows.length !== 5) return false;
+    var seen = {};
+    for (var i = 0; i < 5; i++){
+      var pos = rows[i] && rows[i].pos;
+      if (!(pos in LANE_IX) || seen[pos]) return false;
+      seen[pos] = 1;
+    }
+    return true;
+  }
+  function laneSorted(rows){
+    rows = rows || [];
+    if (!laneComplete(rows)) return rows;
+    return rows.slice().sort(function(a, b){ return LANE_IX[a.pos] - LANE_IX[b.pos]; });
+  }
+  var TIER_BY_CODE = { "GM":"grandmaster", "I":"iron", "B":"bronze", "S":"silver", "G":"gold",
+                       "P":"platinum", "E":"emerald", "D":"diamond", "M":"master", "C":"challenger" };
+  var TIER_KO_FILE = { iron:"아이언", bronze:"브론즈", silver:"실버", gold:"골드", platinum:"플래티넘",
+                       emerald:"에메랄드", diamond:"다이아", master:"마스터", grandmaster:"그랜드마스터", challenger:"챌린저" };
+  var TIER_DIV_KO = { "1":"I", "2":"II", "3":"III", "4":"IV" };
+  function tierBadge(code){
+    if (!code) return null;
+    var m = String(code).toUpperCase().match(/^(GM|I|B|S|G|P|E|D|M|C)\s*(\d+)?$/);
+    if (!m) return null;
+    var file = TIER_BY_CODE[m[1]];
+    if (!file) return null;
+    var div = m[2] ? (TIER_DIV_KO[m[2]] || "") : "";
+    var wrap = el("span", "lcp-tier");
+    var img = document.createElement("img");
+    img.src = "tiers/" + file + ".png";
+    img.alt = TIER_KO_FILE[file] + (div ? " " + div : "") + " 티어";
+    img.width = 14; img.height = 11; img.loading = "lazy";
+    wrap.appendChild(img);
+    wrap.appendChild(el("i", null, String(code).toUpperCase()));
+    wrap.title = "티어 " + TIER_KO_FILE[file] + (div ? " " + div : "");
+    return wrap;
+  }
+  function lanePlayerCell(p, side, mark, maxDmg){
+    var mine = !!p.who;
+    var cell = el("div", "lcp " + side + (mine ? " me" : ""));
+    var top = el("div", "lcp-top");
+    var art = el("div", "lcp-art");
+    art.appendChild(champArt(p.cid || null, p.champ, "xs"));
+    var sp = el("span", "vsp");
+    (p.spells || []).slice(0, 2).forEach(function(id){ sp.appendChild(gearIcon("sp", id)); });
+    if (sp.childNodes.length) art.appendChild(sp);
+    top.appendChild(art);
+
+    var idw = el("div", "lcp-id");
+    var r1 = el("div", "lcp-r1");
+    var nm = el("span", "lcp-name", mine ? realName(p.who, p.name) : (p.name || "?"));
+    nm.title = (p.name || "") + "#" + (p.tag || "") + " · " + (p.champ || "");
+    r1.appendChild(nm);
+    if (mark) r1.appendChild(el("span", "sc-badge " + mark.toLowerCase(), mark));
+    idw.appendChild(r1);
+    var r2 = el("div", "lcp-r2");
+    var tb = tierBadge(p.tier);
+    if (tb) r2.appendChild(tb);
+    if (side === "a" && !mine) r2.appendChild(el("span", "pr-out", "[외부인]"));
+    var rate = el("b", "lcp-rate");
+    rate.appendChild(el("i", null, "평점"));
+    rate.appendChild(document.createTextNode((p.rate === null || p.rate === undefined) ? "-" : num(p.rate, 1)));
+    rate.title = "경기 평점";
+    r2.appendChild(rate);
+    idw.appendChild(r2);
+    top.appendChild(idw);
+    cell.appendChild(top);
+
+    var stats = el("div", "lcp-stats");
+    var kda = el("span", "lcp-st kda");
+    kda.appendChild(el("i", null, "KDA"));
+    kda.appendChild(el("b", null, (p.k === null || p.k === undefined) ? "-" : p.k + "/" + p.d + "/" + p.a));
+    if (p.kp) kda.appendChild(el("em", "lcp-kp", p.kp + "%"));
+    kda.title = "KDA · 킬관여 " + (p.kp || 0) + "%";
+    stats.appendChild(kda);
+
+    var cs = el("span", "lcp-st cs");
+    cs.appendChild(el("i", null, "CS"));
+    cs.appendChild(el("b", null, fmtNum(p.cs)));
+    if (p.csmin !== null && p.csmin !== undefined) cs.appendChild(el("em", null, num(p.csmin, 1)));
+    cs.title = "CS " + fmtNum(p.cs) + " · 분당 " + (p.csmin === null || p.csmin === undefined ? "-" : num(p.csmin, 1));
+    stats.appendChild(cs);
+
+    var dmg = el("span", "lcp-st dmg");
+    dmg.appendChild(el("i", null, "딜"));
+    dmg.appendChild(el("b", "d-full", fmtNum(p.dmg)));
+    dmg.appendChild(el("b", "d-k", fmtK(p.dmg)));
+    if (p.dshare !== null && p.dshare !== undefined) dmg.appendChild(el("em", null, p.dshare + "%"));
+    dmg.title = "가한 피해량 " + fmtNum(p.dmg) + " · 딜지분 " + (p.dshare || 0) + "%";
+    stats.appendChild(dmg);
+
+    var gold = el("span", "lcp-st gold");
+    gold.appendChild(el("i", null, "골드"));
+    gold.appendChild(el("b", null, fmtK(p.gold)));
+    gold.title = "골드 " + fmtNum(p.gold);
+    stats.appendChild(gold);
+    cell.appendChild(stats);
+
+    var bar = el("div", "lcp-dmabar");
+    var fill = el("i");
+    var w = (p.dmg && maxDmg) ? Math.max(4, Math.round(100 * p.dmg / maxDmg)) : 0;
+    fill.style.width = w + "%";
+    bar.appendChild(fill);
+    cell.appendChild(bar);
+
+    var gear = el("div", "lcp-gear");
+    (p.items || []).slice(0, 7).forEach(function(id){ gear.appendChild(gearIcon("it", id)); });
+    cell.appendChild(gear);
+    return cell;
+  }
+  function laneCompare(allies, enemies, g){
+    var A = laneSorted(allies), E = laneSorted(enemies);
+    var wrap = el("div", "lc");
+    var head = el("div", "lc-head");
+    var aSide = el("div", "lc-side a");
+    aSide.appendChild(el("b", null, "아군"));
+    aSide.appendChild(el("span", "lc-res " + (g.win ? "win" : "loss"), g.win ? "승리" : "패배"));
+    aSide.appendChild(el("span", "lc-tot", fmtNum(sumOf(A, "k")) + "킬 · " + fmtK(sumOf(A, "gold")) + "골드"));
+    var eSide = el("div", "lc-side e");
+    eSide.appendChild(el("b", null, "적군"));
+    eSide.appendChild(el("span", "lc-res " + (!g.win ? "win" : "loss"), !g.win ? "승리" : "패배"));
+    eSide.appendChild(el("span", "lc-tot", fmtNum(sumOf(E, "k")) + "킬 · " + fmtK(sumOf(E, "gold")) + "골드"));
+    head.appendChild(aSide);
+    head.appendChild(el("span", "lc-vs", "VS"));
+    head.appendChild(eSide);
+    wrap.appendChild(head);
+    wrap.appendChild(centerBar(A, E));
+
+    var maxA = 0, maxE = 0, topA = null, topE = null;
+    A.forEach(function(p){ if ((p.dmg || 0) > maxA) maxA = p.dmg; if (!topA || (p.rate || 0) > (topA.rate || 0)) topA = p; });
+    E.forEach(function(p){ if ((p.dmg || 0) > maxE) maxE = p.dmg; if (!topE || (p.rate || 0) > (topE.rate || 0)) topE = p; });
+    var rows = el("div", "lc-rows");
+    LANE_LIST.forEach(function(lane, i){
+      var pa = A[i], pe = E[i];
+      var row = el("div", "lc-row");
+      row.setAttribute("data-lane", lane);
+      row.appendChild(lanePlayerCell(pa, "a", pa === topA ? (g.win ? "MVP" : "ACE") : null, maxA));
+      var mid = el("div", "lc-lane");
+      var ico = laneIcon(lane, 18);
+      if (ico) mid.appendChild(ico);
+      mid.appendChild(el("span", null, lane));
+      row.appendChild(mid);
+      row.appendChild(lanePlayerCell(pe, "e", pe === topE ? (!g.win ? "MVP" : "ACE") : null, maxE));
+      rows.appendChild(row);
+    });
+    wrap.appendChild(rows);
+    wrap.appendChild(el("div", "lc-legend", "숫자: 평점 · KDA · CS · 피해량 · 골드 방향 = 그 팀 1위 피해량 대비"));
+    return wrap;
+  }
   function playerRow(p, isAlly, teamWin, mark, teamMaxDmg){
     var mine = !!p.who;
     var row = el("div", "pr" + (mine ? " me" : ""));
@@ -4324,9 +4617,18 @@ h2{font-size:15px; letter-spacing:-.025em}
     }
     head.appendChild(meta);
 
-    var allies = gameRows(g, "allies"), enemies = gameRows(g, "enemies");
+    var allies = laneSorted(gameRows(g, "allies")), enemies = laneSorted(gameRows(g, "enemies"));
     var bar = el("span", "mg-picks");
-    allies.forEach(function(p){ bar.appendChild(champSpellCell(p, "sm")); });
+    allies.forEach(function(p){
+      var cell = el("span", "mg-pk");
+      if (p.pos && LANE_IX[p.pos] !== undefined){
+        var li = laneIcon(p.pos, 12);
+        if (li){ li.className = "li mg-li"; cell.appendChild(li); }
+      }
+      cell.appendChild(champSpellCell(p, "sm"));
+      cell.title = (p.pos ? p.pos + " · " : "") + (p.who ? realName(p.who, p.name) : (p.name || "?")) + " · " + (p.champ || "");
+      bar.appendChild(cell);
+    });
     // 방 인원은 계정이 아니라 사람 수 — 한 사람이 계정 둘을 써도 같은 판에 둘이 들어올 수 없다
     var seenWho = {}, room = 0;
     allies.forEach(function(p){
@@ -4357,9 +4659,14 @@ h2{font-size:15px; letter-spacing:-.025em}
     card.appendChild(head);
 
     var teams = el("div", "mg-teams");
-    teams.appendChild(teamTable(allies, !!g.win, true));
-    if (enemies.length) teams.appendChild(centerBar(allies, enemies));
-    if (enemies.length) teams.appendChild(teamTable(enemies, !g.win, false));
+    if (laneComplete(allies) && laneComplete(enemies)){
+      teams.className = "mg-teams lc-wrap";
+      teams.appendChild(laneCompare(allies, enemies, g));
+    } else {
+      teams.appendChild(teamTable(allies, !!g.win, true));
+      if (enemies.length) teams.appendChild(centerBar(allies, enemies));
+      if (enemies.length) teams.appendChild(teamTable(enemies, !g.win, false));
+    }
     card.appendChild(teams);
     return card;
   }

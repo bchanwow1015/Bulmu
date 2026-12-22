@@ -1,0 +1,27 @@
+{
+  "week": "2026-12-22",
+  "icon": "🟢",
+  "eyebrow": "이번 주 화제 · 영화",
+  "title": "어벤져스:\n둠스데이",
+  "stat_big": "303만",
+  "stat_sub": "개봉 7일 돌파",
+  "bullets": [
+    "로다주 닥터 둠 복귀",
+    "예매율 1위 59.6%",
+    "로튼 39% · 에그 70%"
+  ],
+  "foot_top": "혹평 뚫고 흥행 질주 중",
+  "foot_sub": "정치 제외 · 매주 자동 교체",
+  "slim_top_label": "이번 주 화제",
+  "slim_badge": "303만 돌파",
+  "slim_title": "어벤져스: 둠스데이",
+  "slim_sub": "로다주 닥터 둠 복귀 · 예매율 1위",
+  "image": "banner.jpg",
+  "alt": "초록빛 우주 차원 균열과 망토를 입은 실루엣 일러스트",
+  "link": "https://star.ytn.co.kr/_sn/0117_202612221005067649",
+  "bg": "linear-gradient(172deg,#071614 0%,#0E352B 34%,#145B46 68%,#1F7A5B 92%,#7CE7B8 100%)",
+  "bg_slim": "linear-gradient(96deg,#071614,#0E352B 44%,#145B46 78%,#1F7A5B)",
+  "accent": "#A8F5CF",
+  "badge_bg": "#A8F5CF",
+  "badge_color": "#062118"
+}
